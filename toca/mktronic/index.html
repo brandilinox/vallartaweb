@@ -38,6 +38,12 @@
   .btn svg{width:24px;height:24px;flex:none}
   .b-red{background:var(--red);color:#fff;margin-top:16px}
   .b-red.ok{background:var(--ok);color:#04150a}
+  .lp{background:#fff;border-radius:16px;padding:10px;width:max-content;margin:14px auto 0;box-shadow:0 0 0 3px var(--red)}
+  .lp img{display:block;width:210px;height:210px;-webkit-touch-callout:default}
+  .how{text-align:center;margin-top:12px;font-size:16px}
+  .how b{color:var(--amber)}
+  .b-copy{background:#24242e;color:var(--ink);margin-top:14px;font-size:17px;min-height:50px}
+  .b-copy.ok{background:var(--ok);color:#04150a}
   .steps{margin-top:12px;color:var(--mute);font-size:14px;display:none}
   .steps.on{display:block}
   .steps b{color:var(--ink)}
@@ -65,7 +71,8 @@
   .foot{text-align:center;color:#5d5d6a;font-size:12px;margin-top:10px;line-height:1.7}
   .foot a{color:#8a8a98}
   /* Modo entrega (?d=entrega): la reseña va primero */
-  body.entrega .wifi{order:5}
+  body.entrega .wifi{order:2}
+  body.entrega .tail{order:3}
   body.entrega .sep-wifi{display:none}
   body.entrega .h-wifi{display:none}
   body:not(.entrega) .h-entrega{display:none}
@@ -101,11 +108,13 @@
 
   <section class="card wifi" aria-label="Datos del WiFi">
     <h2><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ff2121" stroke-width="2.4" stroke-linecap="round"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.6a10 10 0 0 1 14 0M8.5 16.3a5 5 0 0 1 7 0"/><circle cx="12" cy="19.6" r="1.2" fill="#ff2121" stroke="none"/></svg>WiFi para clientes</h2>
+    <div class="lp"><img src="/toca/mktronic/qr-wifi-plano.png" alt="Código para conectarse al WiFi INFINITUME3B6" width="232" height="232"></div>
+    <p class="how" id="how"><b>Mantén presionado el código</b> y toca <b>«Conectarse a la red»</b>. ¡Listo, sin escribir nada!</p>
     <div class="row"><span class="lbl">Red</span><span class="val" id="ssid">INFINITUME3B6</span></div>
     <div class="row"><span class="lbl">Contraseña</span><span class="val pass" id="pw">MmgnTVh72G</span></div>
-    <button class="btn b-red" id="copy" type="button">
+    <button class="btn b-copy" id="copy" type="button">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-      <span>Copiar contraseña</span>
+      <span>¿No te salió? Copiar contraseña</span>
     </button>
     <p class="steps" id="steps">✅ ¡Copiada! Ahora ve a <b>Ajustes → WiFi</b>, elige <b>INFINITUME3B6</b> y <b>pega</b> la contraseña.</p>
   </section>
@@ -127,7 +136,7 @@
     <p class="tip">Tip: cuéntanos qué le hicimos a tu auto 🚗</p>
   </section>
 
-  <section class="card" aria-label="Síguenos">
+  <section class="card tail" aria-label="Síguenos">
     <h2>Síguenos</h2>
     <p class="p">Trabajos reales, promociones y tips para tu auto.</p>
     <div class="duo">
@@ -140,20 +149,20 @@
     </div>
   </section>
 
-  <section class="card" aria-label="Servicios">
+  <section class="card tail" aria-label="Servicios">
     <h2>¿Sabías que también…?</h2>
     <p class="p">Toca uno y te cotizamos por WhatsApp.</p>
     <div class="chips" id="chips"></div>
   </section>
 
-  <section class="card">
+  <section class="card tail">
     <a class="owner" id="dueno" href="#" target="_blank" rel="noopener">
       <span class="ic"><svg viewBox="0 0 24 24" fill="#22d36b"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.2-.7-2.7-1.1-4.4-3.9-4.6-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg></span>
       <span><b>¿Algo no salió como esperabas?</b><small>Escríbele directo al dueño. Lo arreglamos.</small></span>
     </a>
   </section>
 
-  <footer class="foot">
+  <footer class="foot tail">
     MKTronic · Veracruz 667, La Floresta, Puerto Vallarta<br>
     Hecho por <a href="https://vallartaweb.vercel.app/" target="_blank" rel="noopener">VallartaWeb</a> · ¿Quieres esto en tu negocio?
   </footer>
@@ -167,6 +176,9 @@
   var entrega = /[?&]d=entrega\b/.test(location.search);
   if (entrega) document.body.classList.add('entrega');
   if (/[?&]d=wifi\b/.test(location.search)) document.body.classList.add('conectado');
+  // Android no ofrece "Conectarse" al mantener presionado: lo hace con Google Lens
+  if (/Android/i.test(navigator.userAgent)) document.getElementById('how').innerHTML =
+    '<b>Mantén presionado el código</b> → <b>Buscar con Google Lens</b> → <b>Conectar</b>. O acerca tu celular al círculo del letrero.';
 
   // Servicios -> WhatsApp con el servicio ya escrito
   var svc = ['Programación de llaves','Computadoras (ECU)','Reparación de computadoras','Escaneo por computadora',
