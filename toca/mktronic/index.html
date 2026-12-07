@@ -168,10 +168,10 @@
   var entrega = /[?&]d=entrega\b/.test(location.search);
   if (entrega) document.body.classList.add('entrega');
   if (/[?&]d=wifi\b/.test(location.search)) document.body.classList.add('conectado');
-  // Android no se conecta manteniendo presionado: se conecta con la etiqueta NFC "Conéctate" del letrero
+  // Android: se conecta con la etiqueta NFC de la franja roja; sin NFC, Google Lens sobre el código
   if (/Android/i.test(navigator.userAgent)) {
-    document.querySelector('.lp').style.display = 'none';
-    document.getElementById('how').innerHTML = '<b>Acerca tu celular</b> a la etiqueta <b>«Conéctate»</b> del letrero y te conectas solo.';
+    document.getElementById('how').innerHTML = '<b>Acerca tu celular a la franja roja</b> del letrero y te conectas solo.' +
+      '<br><span style="font-size:14px;color:#9b9ba8">¿Tu celular no tiene NFC? Mantén presionado el código → <b>Google Lens</b> → <b>Conectarse</b>.</span>';
   }
 
   // Servicios -> WhatsApp con el servicio ya escrito
