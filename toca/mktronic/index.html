@@ -108,15 +108,8 @@
 
   <section class="card wifi" aria-label="Datos del WiFi">
     <h2><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ff2121" stroke-width="2.4" stroke-linecap="round"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.6a10 10 0 0 1 14 0M8.5 16.3a5 5 0 0 1 7 0"/><circle cx="12" cy="19.6" r="1.2" fill="#ff2121" stroke="none"/></svg>WiFi para clientes</h2>
-    <div class="lp"><img src="/toca/mktronic/qr-wifi-plano.png" alt="Código para conectarse al WiFi INFINITUME3B6" width="232" height="232"></div>
+    <div class="lp"><img src="/toca/mktronic/qr-wifi-plano.png" alt="Código para conectarse al WiFi" width="232" height="232"></div>
     <p class="how" id="how"><b>Mantén presionado el código</b> y toca <b>«Conectarse a la red»</b>. ¡Listo, sin escribir nada!</p>
-    <div class="row"><span class="lbl">Red</span><span class="val" id="ssid">INFINITUME3B6</span></div>
-    <div class="row"><span class="lbl">Contraseña</span><span class="val pass" id="pw">MmgnTVh72G</span></div>
-    <button class="btn b-copy" id="copy" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-      <span>¿No te salió? Copiar contraseña</span>
-    </button>
-    <p class="steps" id="steps">✅ ¡Copiada! Ahora ve a <b>Ajustes → WiFi</b>, elige <b>INFINITUME3B6</b> y <b>pega</b> la contraseña.</p>
   </section>
 
   <div class="sep sep-wifi">Mientras esperas</div>
@@ -167,7 +160,6 @@
     Hecho por <a href="https://vallartaweb.vercel.app/" target="_blank" rel="noopener">VallartaWeb</a> · ¿Quieres esto en tu negocio?
   </footer>
 </main>
-<div class="toast" id="toast">¡Contraseña copiada!</div>
 
 <script>
 (function(){
@@ -176,9 +168,11 @@
   var entrega = /[?&]d=entrega\b/.test(location.search);
   if (entrega) document.body.classList.add('entrega');
   if (/[?&]d=wifi\b/.test(location.search)) document.body.classList.add('conectado');
-  // Android no ofrece "Conectarse" al mantener presionado: lo hace con Google Lens
-  if (/Android/i.test(navigator.userAgent)) document.getElementById('how').innerHTML =
-    '<b>Mantén presionado el código</b> → <b>Buscar con Google Lens</b> → <b>Conectar</b>. O acerca tu celular al círculo del letrero.';
+  // Android no se conecta manteniendo presionado: se conecta con la etiqueta NFC "Conéctate" del letrero
+  if (/Android/i.test(navigator.userAgent)) {
+    document.querySelector('.lp').style.display = 'none';
+    document.getElementById('how').innerHTML = '<b>Acerca tu celular</b> a la etiqueta <b>«Conéctate»</b> del letrero y te conectas solo.';
+  }
 
   // Servicios -> WhatsApp con el servicio ya escrito
   var svc = ['Programación de llaves','Computadoras (ECU)','Reparación de computadoras','Escaneo por computadora',
@@ -193,25 +187,6 @@
   });
   document.getElementById('dueno').href = wa('Hola, vengo del QR del taller. Quiero comentarles algo de mi servicio:');
 
-  // Copiar contraseña
-  var btn = document.getElementById('copy'), pw = document.getElementById('pw').textContent.trim();
-  function listo(){
-    btn.classList.add('ok'); btn.querySelector('span').textContent = '¡Copiada!';
-    document.getElementById('steps').classList.add('on');
-    var t = document.getElementById('toast'); t.classList.add('on');
-    setTimeout(function(){ t.classList.remove('on'); }, 1800);
-  }
-  function respaldo(){
-    var ta = document.createElement('textarea'); ta.value = pw; ta.setAttribute('readonly','');
-    ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta);
-    ta.select(); ta.setSelectionRange(0, 99);
-    try { document.execCommand('copy'); } catch(e) {}
-    document.body.removeChild(ta); listo();
-  }
-  btn.addEventListener('click', function(){
-    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(pw).then(listo, respaldo);
-    else respaldo();
-  });
 })();
 </script>
 <script defer src="/_vercel/insights/script.js"></script>

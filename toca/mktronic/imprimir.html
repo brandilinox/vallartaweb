@@ -60,7 +60,12 @@
   .paso b{width:6mm;height:6mm;border-radius:50%;background:#ff2121;color:#fff;display:grid;place-items:center;font-size:10pt;flex:none}
   .paso u{text-decoration:none;color:#ffb300}
   .hoy .qrbox{margin-top:2mm}
-  .hoy .qrbox img{width:4.9cm;height:4.9cm}
+  .hoy .qrbox img{width:4.6cm;height:4.6cm}
+  .p1{display:flex;align-items:center;justify-content:space-between;gap:3mm;width:100%;margin-top:2mm}
+  .p1 .paso{margin-top:0}
+  .p1s{font-weight:600;font-size:10pt;color:#c9c9d3;margin-top:.6mm}
+  .p1s u{text-decoration:none;color:#ffb300}
+  .p1n{display:flex;align-items:center;gap:1.5mm;font-weight:800;font-size:9pt;line-height:1.05;text-transform:uppercase;color:#fff;flex:none}
   .paso2{display:flex;align-items:center;gap:3.5mm;margin-top:3.5mm;width:100%;background:#111117;border:.3mm solid #24242e;border-radius:4mm;padding:2.2mm}
   .mini{background:#fff;border-radius:2mm;padding:1mm;flex:none}
   .mini img{width:2.3cm;height:2.3cm;display:block}
@@ -78,20 +83,23 @@
 <div class="hoja">
 
   <div class="corte">
-    <span class="nota">Letrero WiFi · 10 × 14 cm · red INFINITUME3B6 · NFC (link de calificar) detrás del círculo</span>
+    <span class="nota">Letrero WiFi · 10 × 14 cm · NFC 1 (red WiFi) arriba · NFC 2 (link) abajo</span>
     <div class="wifi hoy">
       <img class="logo" src="/toca/mktronic/logo.png" alt="MKTronic">
       <div class="titulo">
         <svg viewBox="0 0 24 24" fill="none" stroke="#ff2121" stroke-width="2.6" stroke-linecap="round"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.6a10 10 0 0 1 14 0M8.5 16.3a5 5 0 0 1 7 0"/><circle cx="12" cy="19.6" r="1.3" fill="#ff2121" stroke="none"/></svg>
         <span>WiFi <em>gratis</em></span>
       </div>
-      <div class="paso"><b>1</b>Escanea con tu cámara y toca <u>Conectar</u></div>
+      <div class="p1">
+        <div><div class="paso"><b>1</b>Conéctate</div><div class="p1s">Escanea con tu cámara y toca <u>Conectar</u></div></div>
+        <div class="p1n"><span class="nfc s"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M6 8.5a5.5 5.5 0 0 1 0 7M9.5 6a9 9 0 0 1 0 12M13 3.5a12.5 12.5 0 0 1 0 17"/><rect x="15.5" y="5" width="6" height="14" rx="1.6"/></svg></span><span>Android:<br>acerca aquí</span></div>
+      </div>
       <div class="qrbox"><img src="/toca/mktronic/qr-wifi-infinitum.svg" alt="QR WiFi"></div>
       <div class="paso2">
         <div class="mini"><img src="/toca/mktronic/qr-califica.svg" alt="QR calificar"></div>
         <div class="p2t">
-          <div class="paso"><b>2</b>¿Te atendimos bien?</div>
-          <div class="p2s">Califícanos en Google <span>★★★★★</span></div>
+          <div class="paso"><b>2</b>Califícanos</div>
+          <div class="p2s">¿Te atendimos bien? <span>★★★★★</span></div>
           <div class="p2n"><span class="nfc s"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M6 8.5a5.5 5.5 0 0 1 0 7M9.5 6a9 9 0 0 1 0 12M13 3.5a12.5 12.5 0 0 1 0 17"/><rect x="15.5" y="5" width="6" height="14" rx="1.6"/></svg></span>o acerca tu celular aquí</div>
         </div>
       </div>
