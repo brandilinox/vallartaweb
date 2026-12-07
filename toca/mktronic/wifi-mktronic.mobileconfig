@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>PayloadContent</key>
+  <array>
+    <dict>
+      <key>AutoJoin</key><true/>
+      <key>EncryptionType</key><string>WPA</string>
+      <key>HIDDEN_NETWORK</key><false/>
+      <key>IsHotspot</key><false/>
+      <key>Password</key><string>MmgnTVh72G</string>
+      <key>SSID_STR</key><string>INFINITUME3B6</string>
+      <key>PayloadDisplayName</key><string>WiFi MKTronic</string>
+      <key>PayloadIdentifier</key><string>com.vallartaweb.mktronic.wifi.A3BDEFBE-3AE4-453C-A15A-7E1635252CDB</string>
+      <key>PayloadType</key><string>com.apple.wifi.managed</string>
+      <key>PayloadUUID</key><string>A3BDEFBE-3AE4-453C-A15A-7E1635252CDB</string>
+      <key>PayloadVersion</key><integer>1</integer>
+    </dict>
+  </array>
+  <key>PayloadDescription</key><string>Conecta tu iPhone al WiFi de clientes de MKTronic.</string>
+  <key>PayloadDisplayName</key><string>WiFi MKTronic</string>
+  <key>PayloadIdentifier</key><string>com.vallartaweb.mktronic.129723E5-0DB7-44EB-9307-E43341A17D78</string>
+  <key>PayloadOrganization</key><string>MKTronic</string>
+  <key>PayloadRemovalDisallowed</key><false/>
+  <key>PayloadType</key><string>Configuration</string>
+  <key>PayloadUUID</key><string>129723E5-0DB7-44EB-9307-E43341A17D78</string>
+  <key>PayloadVersion</key><integer>1</integer>
+</dict>
+</plist>
