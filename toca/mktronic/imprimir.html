@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>MKTronic · Piezas para imprimir</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  @page{size:letter;margin:0}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#e9e9ee;font-family:"Barlow Condensed",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .hoja{width:21.59cm;height:27.94cm;background:#fff;margin:0 auto;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4cm}
+  .corte{position:relative;padding:4mm;outline:.2mm dashed #bbb;outline-offset:0}
+  .nota{position:absolute;top:-6mm;left:0;font:600 8pt system-ui;color:#999;white-space:nowrap}
+
+  /* ===== Letrero WiFi 10 x 14 cm ===== */
+  .wifi{width:10cm;height:14cm;border-radius:6mm;overflow:hidden;position:relative;color:#fff;
+    background:#060608 radial-gradient(130% 55% at 50% 0%,rgba(255,33,33,.38),transparent 62%);
+    display:flex;flex-direction:column;align-items:center;padding:6mm 7mm 5mm}
+  .wifi:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2.2mm;
+    background:repeating-linear-gradient(135deg,#ff2121 0 3mm,#060608 3mm 6mm)}
+  .logo{width:5.2cm;height:auto;display:block}
+  .titulo{font-family:Anton,sans-serif;font-size:31pt;line-height:.95;letter-spacing:.5pt;text-transform:uppercase;
+    display:flex;align-items:center;gap:2.5mm;margin-top:2mm}
+  .titulo em{font-style:normal;color:#ff2121}
+  .titulo svg{width:11mm;height:11mm}
+  .bajada{font-weight:600;font-size:12.5pt;color:#c9c9d3;margin-top:1mm;letter-spacing:.2pt}
+  .bajada b{color:#ffb300;font-weight:700}
+  .qrbox{background:#fff;border-radius:5mm;padding:2.2mm;margin-top:3.5mm;box-shadow:0 0 0 .6mm #ff2121}
+  .qrbox img{width:5.6cm;height:5.6cm;display:block}
+  .accion{display:flex;align-items:center;gap:3mm;margin-top:4mm;font-weight:800;font-size:13pt;text-transform:uppercase;letter-spacing:.3pt}
+  .nfc{width:11mm;height:11mm;border-radius:50%;border:.5mm solid #ff2121;display:grid;place-items:center;flex:none}
+  .nfc svg{width:6.5mm;height:6.5mm}
+  .accion small{display:block;font-weight:600;font-size:10pt;color:#9b9ba8;text-transform:none;letter-spacing:0}
+  .firma{position:absolute;bottom:3.4mm;right:4mm;font:600 5.5pt system-ui;color:#5d5d6a}
+
+  /* ===== Tarjeta de entrega 9 x 5 cm ===== */
+  .entrega{width:9cm;height:5cm;border-radius:3mm;overflow:hidden;position:relative;color:#fff;
+    background:#060608 radial-gradient(90% 120% at 0% 0%,rgba(255,33,33,.35),transparent 60%);
+    display:grid;grid-template-columns:1fr 3.15cm;gap:3mm;padding:4mm 4mm 4mm 5mm;align-items:center}
+  .entrega:after{content:"";position:absolute;left:0;top:0;bottom:0;width:1.6mm;background:#ff2121}
+  .e-logo{width:2.9cm;display:block}
+  .e-tit{font-family:Anton,sans-serif;font-size:17pt;line-height:.95;text-transform:uppercase;margin-top:1.5mm}
+  .e-tit em{font-style:normal;color:#ff2121}
+  .e-txt{font-weight:600;font-size:9.5pt;color:#c9c9d3;margin-top:1.2mm;line-height:1.1}
+  .e-stars{color:#ffb300;font-size:11pt;letter-spacing:1pt;margin-top:1mm}
+  .e-qr{background:#fff;border-radius:2.5mm;padding:1.4mm;box-shadow:0 0 0 .4mm #ff2121}
+  .e-qr img{width:100%;display:block}
+  .e-nfc{display:flex;align-items:center;justify-content:center;gap:1mm;font:700 6.5pt "Barlow Condensed";color:#9b9ba8;margin-top:1.2mm;text-transform:uppercase}
+  .e-nfc svg{width:3mm;height:3mm}
+
+  @media print{body{background:#fff}.hoja{margin:0}.nota,.corte{outline-color:#ccc}}
+</style>
+</head>
+<body>
+<div class="hoja">
+
+  <div class="corte">
+    <span class="nota">Letrero WiFi · 10 × 14 cm · NFC (grabado con la red WiFi) detrás del círculo rojo</span>
+    <div class="wifi">
+      <img class="logo" src="/toca/mktronic/logo.png" alt="MKTronic">
+      <div class="titulo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#ff2121" stroke-width="2.6" stroke-linecap="round"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.6a10 10 0 0 1 14 0M8.5 16.3a5 5 0 0 1 7 0"/><circle cx="12" cy="19.6" r="1.3" fill="#ff2121" stroke="none"/></svg>
+        <span>WiFi <em>gratis</em></span>
+      </div>
+      <div class="bajada">Sin contraseña, mientras atendemos tu auto</div>
+      <div class="qrbox"><img src="/toca/mktronic/qr-wifi-directo.svg" alt="QR"></div>
+      <div class="accion">
+        <span class="nfc"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M6 8.5a5.5 5.5 0 0 1 0 7M9.5 6a9 9 0 0 1 0 12M13 3.5a12.5 12.5 0 0 1 0 17"/><rect x="15.5" y="5" width="6" height="14" rx="1.6"/></svg></span>
+        <span>Escanea y quedas conectado<small>o acerca tu celular a este círculo</small></span>
+      </div>
+      <div class="firma">vallartaweb</div>
+    </div>
+  </div>
+
+  <div class="corte">
+    <span class="nota">Tarjeta de entrega · 9 × 5 cm · va con las llaves · NFC detrás del QR</span>
+    <div class="entrega">
+      <div>
+        <img class="e-logo" src="/toca/mktronic/logo.png" alt="MKTronic">
+        <div class="e-tit">¡Tu auto<br><em>está listo!</em></div>
+        <div class="e-txt">¿Cómo te atendimos?<br>Califícanos en Google</div>
+        <div class="e-stars">★★★★★</div>
+      </div>
+      <div>
+        <div class="e-qr"><img src="/toca/mktronic/qr-entrega.svg" alt="QR"></div>
+        <div class="e-nfc"><svg viewBox="0 0 24 24" fill="none" stroke="#ff2121" stroke-width="2.4" stroke-linecap="round"><path d="M6 8.5a5.5 5.5 0 0 1 0 7M10 6a9 9 0 0 1 0 12M14 3.5a12.5 12.5 0 0 1 0 17"/></svg>Escanea o toca</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

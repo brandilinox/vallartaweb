@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MKTronic · WiFi gratis</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#060608">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#060608;--panel:#111117;--line:#24242e;--ink:#f3f3f5;--mute:#9b9ba8;--red:#ff2121;--amber:#ffb300;--ok:#22d36b}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    min-height:100vh;padding:max(18px,env(safe-area-inset-top)) 16px 40px;
+    background-image:radial-gradient(120% 60% at 50% -10%,rgba(255,33,33,.22),transparent 60%)}
+  .wrap{max-width:440px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+  .top{text-align:center;padding:4px 0 2px}
+  .top img{width:190px;height:auto;display:block;margin:0 auto}
+  h1,h2,.cond{font-family:"Barlow Condensed",system-ui,sans-serif;font-weight:800;letter-spacing:.2px;line-height:1.02}
+  h1{font-size:34px;text-align:center;text-transform:uppercase}
+  h1 em{font-style:normal;color:var(--red)}
+  .sub{text-align:center;color:var(--mute);font-size:15px;margin-top:-6px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+  h2{font-size:24px;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+  .lbl{font-size:12px;text-transform:uppercase;letter-spacing:1.4px;color:var(--mute);font-weight:600}
+  /* WiFi */
+  .wifi{border-color:rgba(255,33,33,.55);box-shadow:0 0 0 1px rgba(255,33,33,.15),0 10px 40px -12px rgba(255,33,33,.45)}
+  .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:12px}
+  .val{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:700;font-size:20px;word-break:break-all;text-align:right}
+  .pass{font-size:27px;letter-spacing:1px;color:#fff}
+  .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border:0;border-radius:14px;
+    font:800 20px/1 "Barlow Condensed",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.4px;text-decoration:none;
+    cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .08s}
+  .btn:active{transform:scale(.97)}
+  .btn svg{width:24px;height:24px;flex:none}
+  .b-red{background:var(--red);color:#fff;margin-top:16px}
+  .b-red.ok{background:var(--ok);color:#04150a}
+  .steps{margin-top:12px;color:var(--mute);font-size:14px;display:none}
+  .steps.on{display:block}
+  .steps b{color:var(--ink)}
+  /* separador */
+  .sep{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px;text-transform:uppercase;letter-spacing:1.6px;margin:6px 0 -2px}
+  .sep:before,.sep:after{content:"";flex:1;height:1px;background:var(--line)}
+  /* Reseña */
+  .stars{color:var(--amber);font-size:28px;letter-spacing:4px;text-align:center;margin:8px 0 2px}
+  .p{color:var(--mute);font-size:15px;margin-top:6px}
+  .b-g{background:#fff;color:#111;margin-top:14px}
+  .tip{margin-top:10px;font-size:13px;color:var(--mute);text-align:center}
+  /* Redes */
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .b-fb{background:#1877f2;color:#fff}
+  .b-tt{background:#000;color:#fff;border:1px solid #333}
+  /* Servicios */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .chip{border:1px solid var(--line);background:#0b0b10;color:var(--ink);border-radius:99px;padding:9px 13px;font-size:14px;text-decoration:none}
+  .chip:active{border-color:var(--red)}
+  /* Dueño */
+  .owner{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink)}
+  .owner .ic{width:46px;height:46px;border-radius:12px;background:#0f2a18;display:grid;place-items:center;flex:none}
+  .owner .ic svg{width:26px;height:26px}
+  .owner small{display:block;color:var(--mute);font-size:13px}
+  .foot{text-align:center;color:#5d5d6a;font-size:12px;margin-top:10px;line-height:1.7}
+  .foot a{color:#8a8a98}
+  /* Modo entrega (?d=entrega): la reseña va primero */
+  body.entrega .wifi{order:5}
+  body.entrega .sep-wifi{display:none}
+  body.entrega .h-wifi{display:none}
+  body:not(.entrega) .h-entrega{display:none}
+  /* Modo conectado (?d=wifi, viene del portal del router): ya no hace falta la contraseña */
+  body.conectado .wifi,body.conectado .h-wifi,body.conectado .h-entrega{display:none}
+  body:not(.conectado) .h-conectado{display:none}
+  .b-fbr{background:transparent;color:#fff;border:1px solid #1877f2;margin-top:10px;font-size:17px;min-height:50px}
+  .b-fbr svg{color:#1877f2}
+  .wrap>*{order:1}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:var(--ok);color:#04150a;
+    font-weight:700;padding:12px 18px;border-radius:12px;white-space:nowrap;transition:.25s;pointer-events:none}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <img src="/toca/mktronic/logo.png" alt="MKTronic Multiservicios Automotrices" width="520" height="330">
+  </header>
+
+  <div class="h-wifi">
+    <h1>WiFi <em>gratis</em><br>mientras atendemos tu auto</h1>
+    <p class="sub" style="margin-top:8px">Conéctate en 10 segundos 👇</p>
+  </div>
+  <div class="h-conectado">
+    <h1>✅ ¡Ya estás <em>conectado</em>!</h1>
+    <p class="sub" style="margin-top:8px">Disfruta el WiFi mientras atendemos tu auto 🔧</p>
+  </div>
+  <div class="h-entrega">
+    <h1>¡Tu auto <em>está listo</em>!</h1>
+    <p class="sub" style="margin-top:8px">Gracias por confiar en MKTronic 🔧</p>
+  </div>
+
+  <section class="card wifi" aria-label="Datos del WiFi">
+    <h2><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ff2121" stroke-width="2.4" stroke-linecap="round"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.6a10 10 0 0 1 14 0M8.5 16.3a5 5 0 0 1 7 0"/><circle cx="12" cy="19.6" r="1.2" fill="#ff2121" stroke="none"/></svg>WiFi para clientes</h2>
+    <div class="row"><span class="lbl">Red</span><span class="val" id="ssid">INFINITUME3B6</span></div>
+    <div class="row"><span class="lbl">Contraseña</span><span class="val pass" id="pw">MmgnTVh72G</span></div>
+    <button class="btn b-red" id="copy" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+      <span>Copiar contraseña</span>
+    </button>
+    <p class="steps" id="steps">✅ ¡Copiada! Ahora ve a <b>Ajustes → WiFi</b>, elige <b>INFINITUME3B6</b> y <b>pega</b> la contraseña.</p>
+  </section>
+
+  <div class="sep sep-wifi">Mientras esperas</div>
+
+  <section class="card" id="resena" aria-label="Deja tu reseña">
+    <h2>¿Te atendimos bien?</h2>
+    <div class="stars" aria-hidden="true">★★★★★</div>
+    <p class="p">Tu opinión en Google tarda 20 segundos y ayuda a que más gente encuentre un taller de confianza en Vallarta.</p>
+    <a class="btn b-g" id="g" href="https://search.google.com/local/writereview?placeid=ChIJXyRhYGJPIYQR75_-Byssd64" target="_blank" rel="noopener">
+      <svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2A11.9 11.9 0 0 1 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3a12 12 0 0 1-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
+      <span>Calificar en Google</span>
+    </a>
+    <a class="btn b-fbr" id="fbr" href="https://www.facebook.com/tallermecanicomktronic/reviews" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8.5V6.8c0-.8.5-1 1-1h2.4V2.1L14.1 2C10.6 2 10 4.6 10 6.3v2.2H7.6v3.9H10V22h4v-9.6h3l.4-3.9z"/></svg>
+      <span>Recomiéndanos en Facebook</span>
+    </a>
+    <p class="tip">Tip: cuéntanos qué le hicimos a tu auto 🚗</p>
+  </section>
+
+  <section class="card" aria-label="Síguenos">
+    <h2>Síguenos</h2>
+    <p class="p">Trabajos reales, promociones y tips para tu auto.</p>
+    <div class="duo">
+      <a class="btn b-fb" id="fb" href="https://www.facebook.com/tallermecanicomktronic/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8.5V6.8c0-.8.5-1 1-1h2.4V2.1L14.1 2C10.6 2 10 4.6 10 6.3v2.2H7.6v3.9H10V22h4v-9.6h3l.4-3.9z"/></svg>Facebook
+      </a>
+      <a class="btn b-tt" id="tt" href="https://www.tiktok.com/@mktronic_pv" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.1-2.8V9.2a6.3 6.3 0 1 0 5.5 6.2V8.6a8 8 0 0 0 4.4 1.4V6.6c-2.4 0-4.4-2-4.4-4.6z"/></svg>TikTok
+      </a>
+    </div>
+  </section>
+
+  <section class="card" aria-label="Servicios">
+    <h2>¿Sabías que también…?</h2>
+    <p class="p">Toca uno y te cotizamos por WhatsApp.</p>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <section class="card">
+    <a class="owner" id="dueno" href="#" target="_blank" rel="noopener">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="#22d36b"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.2-.7-2.7-1.1-4.4-3.9-4.6-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg></span>
+      <span><b>¿Algo no salió como esperabas?</b><small>Escríbele directo al dueño. Lo arreglamos.</small></span>
+    </a>
+  </section>
+
+  <footer class="foot">
+    MKTronic · Veracruz 667, La Floresta, Puerto Vallarta<br>
+    Hecho por <a href="https://vallartaweb.vercel.app/" target="_blank" rel="noopener">VallartaWeb</a> · ¿Quieres esto en tu negocio?
+  </footer>
+</main>
+<div class="toast" id="toast">¡Contraseña copiada!</div>
+
+<script>
+(function(){
+  var WA = '523223181218';
+  var wa = function(t){ return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t); };
+  var entrega = /[?&]d=entrega\b/.test(location.search);
+  if (entrega) document.body.classList.add('entrega');
+  if (/[?&]d=wifi\b/.test(location.search)) document.body.classList.add('conectado');
+
+  // Servicios -> WhatsApp con el servicio ya escrito
+  var svc = ['Programación de llaves','Computadoras (ECU)','Reparación de computadoras','Escaneo por computadora',
+             'Sensores TPMS','Venta de llantas','Mantenimiento preventivo','Suspensión','Tuning','Inmo Off'];
+  var box = document.getElementById('chips');
+  svc.forEach(function(s){
+    var a = document.createElement('a');
+    a.className = 'chip'; a.target = '_blank'; a.rel = 'noopener';
+    a.textContent = s;
+    a.href = wa('Hola MKTronic 👋 Me interesa cotizar: ' + s);
+    box.appendChild(a);
+  });
+  document.getElementById('dueno').href = wa('Hola, vengo del QR del taller. Quiero comentarles algo de mi servicio:');
+
+  // Copiar contraseña
+  var btn = document.getElementById('copy'), pw = document.getElementById('pw').textContent.trim();
+  function listo(){
+    btn.classList.add('ok'); btn.querySelector('span').textContent = '¡Copiada!';
+    document.getElementById('steps').classList.add('on');
+    var t = document.getElementById('toast'); t.classList.add('on');
+    setTimeout(function(){ t.classList.remove('on'); }, 1800);
+  }
+  function respaldo(){
+    var ta = document.createElement('textarea'); ta.value = pw; ta.setAttribute('readonly','');
+    ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta);
+    ta.select(); ta.setSelectionRange(0, 99);
+    try { document.execCommand('copy'); } catch(e) {}
+    document.body.removeChild(ta); listo();
+  }
+  btn.addEventListener('click', function(){
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(pw).then(listo, respaldo);
+    else respaldo();
+  });
+})();
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

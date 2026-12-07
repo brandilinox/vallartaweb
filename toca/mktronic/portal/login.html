@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!--
+  Portal cautivo MKTronic para MikroTik Hotspot.
+  Sustituye al login.html de la carpeta "hotspot" del router (junto con alogin.html y mk-logo.png).
+  Login "trial": el cliente entra SIN usuario ni contraseña; se conecta solo al abrir esta página.
+  Las variables con signo de pesos las llena el router. Abierta fuera del router (vista previa) NO redirige.
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="pragma" content="no-cache">
+<meta http-equiv="expires" content="-1">
+<title>MKTronic · WiFi gratis</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#060608;color:#f3f3f5;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;
+    display:flex;align-items:center;justify-content:center;padding:24px;
+    background-image:radial-gradient(120% 60% at 50% -10%,rgba(255,33,33,.25),transparent 60%)}
+  .box{max-width:380px;width:100%;text-align:center}
+  img{width:200px;height:auto}
+  h1{font:900 30px/1.05 Impact,"Arial Black",system-ui,sans-serif;text-transform:uppercase;margin-top:14px;letter-spacing:.3px}
+  h1 em{font-style:normal;color:#ff2121}
+  p{color:#9b9ba8;margin-top:8px}
+  .spin{width:44px;height:44px;border-radius:50%;border:4px solid #24242e;border-top-color:#ff2121;margin:22px auto 0;animation:g 0.8s linear infinite}
+  @keyframes g{to{transform:rotate(360deg)}}
+  a.btn{display:block;margin-top:22px;background:#ff2121;color:#fff;text-decoration:none;border-radius:14px;padding:17px;
+    font:900 20px/1 Impact,"Arial Black",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.4px}
+  .err{color:#ffb300;margin-top:12px;font-size:14px}
+  small{display:block;margin-top:18px;color:#5d5d6a;font-size:12px}
+</style>
+</head>
+<body>
+<div class="box">
+  <img src="mk-logo.png" alt="MKTronic">
+  <h1>WiFi <em>gratis</em></h1>
+  <p id="msg">Conectándote…</p>
+  <div class="spin" id="spin"></div>
+  <a class="btn" id="go" href="$(link-login-only)?dst=$(link-orig-esc)&amp;username=T-$(mac-esc)">Conectarme</a>
+  $(if error)<div class="err">$(error)</div>$(endif)
+  <small>Al conectarte aceptas usar la red de forma responsable.</small>
+</div>
+<script>
+  // Conexión automática: un clic menos para el cliente.
+  var go = document.getElementById('go');
+  var url = go.getAttribute('href');
+  var dentroDelRouter = url.indexOf('$' + '(') === -1;   // en vista previa las $(...) siguen sin llenar
+  var huboError = document.querySelector('.err') && document.querySelector('.err').textContent.trim() !== '' &&
+                  document.querySelector('.err').textContent.indexOf('$' + '(') === -1;
+  if (dentroDelRouter && !huboError) {
+    setTimeout(function(){ location.href = url; }, 600);
+  } else {
+    document.getElementById('spin').style.display = 'none';
+    document.getElementById('msg').textContent = 'Toca el botón para entrar a internet.';
+  }
+</script>
+</body>
+</html>
