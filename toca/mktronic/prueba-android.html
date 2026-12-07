@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prueba Android · WiFi MKTronic</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#060608;color:#f3f3f5;font:16px/1.45 system-ui,-apple-system,sans-serif;padding:18px 16px 50px}
+  .w{max-width:440px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+  h1{font-size:24px}
+  .aviso{background:#1d1606;border:1px solid #5a4410;color:#ffd77a;border-radius:14px;padding:12px 14px;font-size:14px}
+  .fallo{display:none;background:#2a0b0b;border:1px solid #7a1d1d;color:#ffb3b3;border-radius:14px;padding:12px 14px;font-size:15px}
+  .c{background:#111117;border:1px solid #24242e;border-radius:16px;padding:16px}
+  .c h2{font-size:19px;display:flex;gap:10px;align-items:center}
+  .c h2 b{background:#3ddc84;color:#04150a;border-radius:8px;min-width:30px;height:30px;display:grid;place-items:center;font-size:16px}
+  .c p{color:#9b9ba8;font-size:14px;margin-top:6px}
+  .qr{display:block;width:230px;max-width:100%;margin:14px auto 4px;border-radius:10px}
+  .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin-top:12px;border:0;border-radius:14px;
+    background:#ff2121;color:#fff;font:700 18px system-ui;text-decoration:none}
+</style>
+</head>
+<body>
+<main class="w">
+  <h1>🧪 Prueba Android: conectar al WiFi desde la página</h1>
+  <div class="fallo" id="fallo"></div>
+  <div class="aviso">
+    Abre esta página en <b>Chrome</b> en el Android. Antes de empezar: en <b>Ajustes → WiFi</b>, olvida la red <b>INFINITUME3B6</b> si el celular ya la tiene guardada.
+    Si <b>no estás en el taller</b>, cuenta como éxito que <b>aparezca la opción de conectarse</b> a INFINITUME3B6.
+  </div>
+
+  <section class="c">
+    <h2><b>1</b>Botón "Conectar a la red"</h2>
+    <p>Tócalo. ¿Sale "Conectarse a INFINITUME3B6"? Si sale, es la buena: igual que en iPhone.</p>
+    <a class="btn" href="WIFI:T:WPA;S:INFINITUME3B6;P:MmgnTVh72G;;">Conectar a la red</a>
+  </section>
+
+  <section class="c">
+    <h2><b>2</b>Mantén presionado el código</h2>
+    <p>Deja el dedo sobre el código. Si sale <b>"Buscar con Google Lens"</b>, tócalo y luego <b>"Conectarse"</b>. Cuenta los toques.</p>
+    <img class="qr" src="/toca/mktronic/qr-wifi-plano.png" alt="Código WiFi">
+  </section>
+
+  <section class="c">
+    <h2><b>3</b>Panel de WiFi del celular</h2>
+    <p>Intenta abrir el panelito de WiFi encima de la página. Solo abre la lista de redes: anota si se abrió.</p>
+    <a class="btn" href="intent:#Intent;action=android.settings.panel.action.WIFI;S.browser_fallback_url=https%3A%2F%2Fvallartaweb.vercel.app%2Ftoca%2Fmktronic%2Fprueba-android%3Ffallo%3D3;end">Abrir panel de WiFi</a>
+  </section>
+
+  <section class="c">
+    <h2><b>4</b>Ajustes de WiFi</h2>
+    <p>Intenta abrir la pantalla de WiFi de Ajustes. Anota si se abrió.</p>
+    <a class="btn" href="intent:#Intent;action=android.settings.WIFI_SETTINGS;S.browser_fallback_url=https%3A%2F%2Fvallartaweb.vercel.app%2Ftoca%2Fmktronic%2Fprueba-android%3Ffallo%3D4;end">Abrir Ajustes de WiFi</a>
+  </section>
+
+  <section class="c">
+    <h2><b>5</b>Etiqueta NFC con WiFi + página</h2>
+    <p>Con la NFC nueva (1. Red Wi-Fi, 2. URL): acércala al Android. Anota si <b>se conectó</b> y si <b>además se abrió la página</b>.</p>
+  </section>
+</main>
+<script>
+  var m = location.search.match(/fallo=(\d)/);
+  if (m) {
+    var f = document.getElementById('fallo');
+    f.style.display = 'block';
+    f.textContent = '❌ Prueba ' + m[1] + ': Chrome no dejó abrirlo (te regresó a esta página). Anótala como "no funcionó".';
+  }
+</script>
+</body>
+</html>
