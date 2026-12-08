@@ -115,6 +115,30 @@
   .hidden{display:none!important}
   .pop{animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
   @keyframes pop{0%{transform:scale(.92);opacity:0}100%{transform:scale(1);opacity:1}}
+  /* --- Modos Clienta / Estilista --- */
+  body.pro .cli, body:not(.pro) .pro{display:none!important}
+  body:not(.reg) .tarj{display:none!important}
+  body.reg #registro, body.reg main > .gift{display:none!important}
+  .gift.pro{background:linear-gradient(135deg,#1d1517,#5a0f28)}
+  .gift.pro .n{font-size:36px;color:#f3d48a}
+  .member.prom{background:radial-gradient(120% 90% at 100% 0%,#7a5a1d 0%,transparent 55%),linear-gradient(150deg,#141010 0%,#2a1a1f 55%,#5a0f28 140%)}
+  .lvline{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px;font-size:14px;color:#f8dbe3}
+  .lvline b{font-family:"Cormorant Garamond",serif;font-size:28px;color:#fff}
+  .lvbar{height:12px;background:rgba(255,255,255,.16);border-radius:99px;margin-top:6px;overflow:hidden}
+  .lvbar div{height:100%;border-radius:99px;background:linear-gradient(90deg,#f3d48a,#e0a93e)}
+  .lvmeta{font-size:15px;margin-top:8px;color:#fff}
+  .lvmeta b{color:#f3d48a}
+  .ladder{display:grid;gap:10px;margin-top:12px}
+  .step{display:flex;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:12px}
+  .step.now{border-color:var(--rasp);background:var(--blush)}
+  .step .bd2{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:22px;flex:none;background:var(--bg)}
+  .step b{display:block;font-size:16px}
+  .step small{display:block;font-size:12.5px;color:var(--mute);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+  .step span{display:block;font-size:14px;color:var(--ink);line-height:1.3;margin-top:2px}
+  .step em{font-style:normal;margin-left:auto;font:800 11px Assistant;color:var(--rasp);text-transform:uppercase;letter-spacing:.8px;flex:none}
+  .gana3 div{min-height:100%}
+  .rs{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
+  .rs .btn{min-height:50px;font-size:15px}
 </style>
 </head>
 <body>
@@ -123,12 +147,17 @@
   <header>
     <img src="https://lakrop.com/cdn/shop/files/lakrop-logo.png?v=1783460942&width=400" alt="LA'KROP Professional" width="270" height="90">
     <h1>Bienvenida al <em>Club</em></h1>
-    <p class="sub">Tu cabello, tus beneficios 💗</p>
+    <p class="sub cli">Tu cabello, tus beneficios 💗</p>
+    <p class="sub pro">Para estilistas y salones ✂️</p>
   </header>
 
-  <div class="gift" id="giftBanner">
+  <div class="gift cli">
     <span class="n">$100</span>
     <p><b>de regalo al unirte</b><br>para tu próxima compra o servicio en sucursal.</p>
+  </div>
+  <div class="gift pro">
+    <span class="n">PRO</span>
+    <p><b>Precio de mayoreo</b><br>desde tu primera compra, y regalos cada vez que subes de nivel.</p>
   </div>
 
   <!-- Registro -->
@@ -136,8 +165,17 @@
     <h2>Únete gratis</h2>
     <p class="p">Toma 20 segundos. Sin apps, sin contraseñas.</p>
     <form id="f" novalidate>
+      <label>Soy</label>
+      <div class="seg" id="tipo">
+        <button type="button" class="on" data-v="cli">💇‍♀️ Clienta</button>
+        <button type="button" data-v="pro">✂️ Estilista</button>
+      </div>
       <label for="nom">Tu nombre</label>
       <input id="nom" autocomplete="given-name" placeholder="Ej. Mariana" required>
+      <div class="pro">
+        <label for="salon">Nombre de tu salón (opcional)</label>
+        <input id="salon" placeholder="Ej. Estética Bella">
+      </div>
       <label for="tel">WhatsApp</label>
       <input id="tel" type="tel" inputmode="numeric" placeholder="322 123 4567" required>
       <label>Tu cumpleaños (te tenemos un regalo 🎁)</label>
@@ -145,25 +183,20 @@
         <select id="dia" aria-label="Día"><option value="">Día</option></select>
         <select id="mes" aria-label="Mes"><option value="">Mes</option></select>
       </div>
-      <label>Soy</label>
-      <div class="seg" id="tipo">
-        <button type="button" class="on" data-v="clienta">💇‍♀️ Clienta</button>
-        <button type="button" data-v="pro">✂️ Estilista</button>
-      </div>
       <label class="chk"><input type="checkbox" id="ok" checked> Acepto recibir mis beneficios por WhatsApp y el aviso de privacidad de LA'KROP.</label>
       <p class="err" id="err">Escribe tu nombre y tu WhatsApp (10 dígitos).</p>
-      <button class="btn b-rasp" type="submit">Unirme y recibir mis $100</button>
+      <button class="btn b-rasp" type="submit" id="btnReg">Unirme y recibir mis $100</button>
     </form>
   </section>
 
-  <!-- Tarjeta de socia -->
-  <section id="tarjeta" class="hidden">
+  <!-- Tarjeta de clienta -->
+  <section class="tarj cli">
     <div class="member pop">
       <div class="m-top">
         <div>
           <div class="m-club">Club LA'KROP</div>
-          <div class="m-name" id="mName">Mariana</div>
-          <span class="m-lvl" id="mLvl">Socia Rosé</span>
+          <div class="m-name nm">Mariana</div>
+          <span class="m-lvl">Socia Rosé</span>
         </div>
         <div class="m-qr"><img src="/toca/lakrop/qr-socia.svg" alt="Código de socia"></div>
       </div>
@@ -176,37 +209,72 @@
     <p class="hint">Enséñala en caja: se suma tu sello y se aplica tu regalo. ¡Guárdala en tu pantalla de inicio!</p>
   </section>
 
+  <!-- Tarjeta de estilista -->
+  <section class="tarj pro">
+    <div class="member prom pop">
+      <div class="m-top">
+        <div>
+          <div class="m-club">Club LA'KROP · Pro</div>
+          <div class="m-name nm">Rocío</div>
+          <span class="m-lvl">Nivel Pro</span>
+        </div>
+        <div class="m-qr"><img src="/toca/lakrop/qr-socia.svg" alt="Código de estilista"></div>
+      </div>
+      <div class="lvline"><span>Tu compra de este mes</span><b>$2,150</b></div>
+      <div class="lvbar"><div style="width:72%"></div></div>
+      <div class="lvmeta">Te faltan <b>$850</b> para subir a <b>Gold</b> 🥇</div>
+      <div class="m-foot">
+        <span class="cupon">Al subir: Serum de regalo</span>
+        <span class="m-num">PRO-0187</span>
+      </div>
+    </div>
+    <p class="hint">Cifras de ejemplo. Enséñala en caja: cada compra suma a tu nivel.</p>
+  </section>
+
+  <!-- Niveles (estilista) -->
+  <section class="card pro">
+    <h2>Tus niveles</h2>
+    <p class="p">Tu nivel se calcula con lo que compras en el mes. Cada vez que subes, te llevas un descuento o un regalo.</p>
+    <div class="ladder">
+      <div class="step now"><span class="bd2">✂️</span><div><small>Desde tu registro</small><b>Pro</b><span>Precio de mayoreo en todo</span></div><em>Tú estás aquí</em></div>
+      <div class="step"><span class="bd2">🥇</span><div><small>Compras de $3,000 al mes</small><b>Gold</b><span>5% extra + Serum Argan de regalo al subir</span></div></div>
+      <div class="step"><span class="bd2">💎</span><div><small>Compras de $6,000 al mes</small><b>Diamond</b><span>10% extra + curso gratis + te destacamos en nuestras redes</span></div></div>
+    </div>
+    <p class="hint">Montos y regalos de ejemplo: LA'KROP los define.</p>
+  </section>
+
+  <!-- Así ganas -->
   <section class="card">
     <h2>Así ganas</h2>
-    <div class="gana" id="ganaClienta">
+    <div class="gana cli">
       <div><i>💗</i><b>Cada visita o compra</b><span>suma 1 sello a tu tarjeta</span></div>
       <div><i>🎁</i><b>Al 6° sello</b><span>tratamiento de regalo</span></div>
       <div><i>🎂</i><b>En tu cumpleaños</b><span>un detalle especial para ti</span></div>
       <div><i>👯‍♀️</i><b>Invita a una amiga</b><span>$100 para ti y $100 para ella</span></div>
     </div>
-    <div class="gana hidden" id="ganaPro">
-      <div><i>✂️</i><b>Precio de mayoreo</b><span>desde tu primera compra</span></div>
-      <div><i>⭐</i><b>Niveles Pro</b><span>Pro · Gold · Diamond según lo que compras al mes</span></div>
-      <div><i>🎓</i><b>Cursos</b><span>descuento o curso gratis al subir de nivel</span></div>
-      <div><i>📦</i><b>Pedido rápido</b><span>repite tu pedido con un toque</span></div>
+    <div class="gana gana3 pro">
+      <div><i>📈</i><b>Sube de nivel</b><span>Gold y Diamond te dan descuento extra y regalo al llegar</span></div>
+      <div><i>🤝</i><b>Recomienda a una colega</b><span>en su primera compra, te llevas un producto de regalo</span></div>
+      <div><i>📸</i><b>Tu trabajo en nuestras redes</b><span>comparte tu antes y después y te destacamos: publicidad gratis para tu salón</span></div>
+      <div><i>🎓</i><b>Cursos con precio Pro</b><span>y diploma LA'KROP para tu salón</span></div>
+      <div><i>🚀</i><b>Preventa</b><span>los lanzamientos te llegan antes que al público</span></div>
+      <div><i>🎂</i><b>Tu cumpleaños</b><span>un regalo para ti en tu mes</span></div>
     </div>
     <button class="btn b-white" id="invita" type="button" style="margin-top:14px">
       <svg viewBox="0 0 24 24" fill="#25d366"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.2-.7-2.7-1.1-4.4-3.9-4.6-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>
-      Invitar a una amiga
+      <span id="invitaTxt">Invitar a una amiga</span>
     </button>
   </section>
 
+  <!-- Promos -->
   <section class="card">
     <h2>Promos del mes</h2>
-    <p class="p">Solo para socias. Desliza →</p>
-    <div class="promos">
-      <div class="promo pr1"><span class="tag">Diciembre</span><h3>Japonés 1 L con mascarilla de regalo</h3><p>Llévate tu kit y te regalamos una mascarilla Pro Intensive.</p><small>Promo de ejemplo</small></div>
-      <div class="promo pr2"><span class="tag">Martes de rizos</span><h3>Curly Go! + Linaza Gel</h3><p>El dúo para rizos definidos, con precio especial de socia.</p><small>Promo de ejemplo</small></div>
-      <div class="promo pr3"><span class="tag">Retoque</span><h3>Tu retoque con sello doble</h3><p>Si te toca retoque este mes, tu visita cuenta como 2 sellos.</p><small>Promo de ejemplo</small></div>
-    </div>
+    <p class="p"><span class="cli">Solo para socias.</span><span class="pro">Solo para estilistas Pro.</span> Desliza →</p>
+    <div class="promos" id="promos"></div>
   </section>
 
-  <section class="card">
+  <!-- Recordatorio clienta -->
+  <section class="card cli">
     <div class="reto">
       <span class="ic">⏰</span>
       <div><h2 style="font-size:23px">Avísame de mi retoque</h2><p class="p" style="margin:0">Tu alaciado dura de 4 a 6 meses. Te escribimos cuando te toque.</p></div>
@@ -214,27 +282,42 @@
     </div>
   </section>
 
-  <section class="card" id="catalogo">
-    <h2>Catálogo</h2>
-    <p class="p">Toca "Lo quiero" y te lo apartamos por WhatsApp.</p>
-    <div class="chips" id="chips"></div>
-    <div class="grid" id="grid"></div>
+  <!-- Recordatorio estilista -->
+  <section class="card pro">
+    <div class="reto">
+      <span class="ic">📦</span>
+      <div><h2 style="font-size:23px">Avísame para resurtir</h2><p class="p" style="margin:0">Te escribimos antes de que se te acabe el producto.</p></div>
+    </div>
+    <div class="rs">
+      <select id="cada" aria-label="Cada cuánto resurtes"><option>Cada 2 semanas</option><option selected>Cada 3 semanas</option><option>Cada mes</option></select>
+      <a class="btn b-ink" id="repetir" target="_blank" rel="noopener">🔁 Repetir mi pedido</a>
+    </div>
   </section>
 
-  <section class="card">
-    <h2>Agenda tu cita</h2>
+  <!-- Cita (clienta) -->
+  <section class="card cli">
+    <h2>Agenda tu próxima cita</h2>
     <p class="p">Alaciados, nanoplastia, tratamientos y más en Plaza Caracol.</p>
     <a class="btn b-ink" href="https://agendapro.com/site/mx/citaslakrop/75551" target="_blank" rel="noopener" style="margin-top:12px">📅 Reservar en línea</a>
   </section>
 
+  <!-- Reseña -->
   <section class="card">
-    <h2>¿Te encantó tu cabello?</h2>
+    <h2><span class="cli">¿Te encantó tu cabello?</span><span class="pro">¿Te gustan nuestros productos?</span></h2>
     <div class="stars" aria-hidden="true">★★★★★</div>
-    <p class="p" style="text-align:center">Cuéntalo en Google: tu opinión ayuda a que más chicas encuentren su salón de confianza.</p>
+    <p class="p" style="text-align:center"><span class="cli">Cuéntalo en Google: tu opinión ayuda a que más chicas encuentren su salón de confianza.</span><span class="pro">Cuéntalo en Google: tu opinión ayuda a otras estilistas a encontrar productos de calidad.</span></p>
     <a class="btn b-white" href="https://search.google.com/local/writereview?placeid=ChIJafNPcYpFIYQRzddfquo3TSk" target="_blank" rel="noopener" style="margin-top:12px">
       <svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2A11.9 11.9 0 0 1 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3a12 12 0 0 1-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
       Calificar en Google
     </a>
+  </section>
+
+  <!-- Catálogo -->
+  <section class="card" id="catalogo">
+    <h2><span class="cli">Cuidado en casa</span><span class="pro">Catálogo Pro</span></h2>
+    <p class="p"><span class="cli">Para que tu cabello siga perfecto entre visitas. Toca "Lo quiero" y te lo apartamos por WhatsApp.</span><span class="pro">Fórmulas profesionales y cuidado en casa para tus clientas. Pide tu precio Pro por WhatsApp.</span></p>
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid"></div>
   </section>
 
   <section class="card">
@@ -258,6 +341,7 @@
   var WA = '523221830946';
   var wa = function(t){ return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t); };
   var $ = function(id){ return document.getElementById(id); };
+  var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
   function toast(t){ var e=$('toast'); e.textContent=t; e.classList.add('on'); setTimeout(function(){e.classList.remove('on');},2200); }
 
   // Cumpleaños
@@ -265,55 +349,44 @@
   ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre']
     .forEach(function(m){ $('mes').insertAdjacentHTML('beforeend','<option>'+m+'</option>'); });
 
-  // Clienta / Estilista
-  var tipo = 'clienta';
-  [].forEach.call(document.querySelectorAll('#tipo button'), function(b){
-    b.addEventListener('click', function(){
-      [].forEach.call(document.querySelectorAll('#tipo button'), function(x){ x.classList.remove('on'); });
-      b.classList.add('on'); tipo = b.dataset.v;
-      $('ganaClienta').classList.toggle('hidden', tipo==='pro');
-      $('ganaPro').classList.toggle('hidden', tipo!=='pro');
-    });
-  });
+  // Sellos de clienta
+  (function(){ var h=''; for (var i=1;i<=6;i++){ h += '<span class="sello'+(i<=1?' on':'')+(i===6?' gift':'')+'">'+(i<=1?'💗':(i===6?'🎁':''))+'</span>'; } $('sellos').innerHTML = h; })();
 
-  // Sellos
-  function pintarSellos(n){
-    var h=''; for (var i=1;i<=6;i++){ h += '<span class="sello'+(i<=n?' on':'')+(i===6?' gift':'')+'">'+(i<=n?'💗':(i===6?'🎁':''))+'</span>'; }
-    $('sellos').innerHTML = h;
+  // Promos: las cambia Leidy desde su panel (en la demo se guardan en este celular)
+  var PROMOS_BASE = {
+    cli: [
+      {tag:'Diciembre', t:'Kit cuidado en casa', d:'Shampoo Argán sin sulfato + Mask Gold con precio especial de socia.'},
+      {tag:'Martes de rizos', t:'Curly Go! + Linaza Gel', d:'El dúo para rizos definidos, con precio de socia.'},
+      {tag:'Servicio del mes', t:'Tu tratamiento cuenta doble', d:'Agenda tu tratamiento en salón este mes y suma 2 sellos.'}
+    ],
+    pro: [
+      {tag:'Pedido Pro', t:'Serum Argan de regalo', d:'En tu pedido de mayoreo de este mes te regalamos un Serum Capilar Argan Oil.'},
+      {tag:'Curso del mes', t:'Alaciado perfecto', d:'Inscríbete con precio Pro y llévate tu diploma LA\'KROP.'},
+      {tag:'Preventa', t:'Lo nuevo, primero para ti', d:'Aparta los lanzamientos antes de que salgan al público.'}
+    ]
+  };
+  function promos(){
+    try { var s = JSON.parse(localStorage.getItem('lakrop_promos') || 'null'); if (s && s.cli && s.pro) return s; } catch(e) {}
+    return PROMOS_BASE;
   }
+  function pintarPromos(){
+    var guardadas = promos() !== PROMOS_BASE;
+    var lista = promos()[modo].filter(function(p){ return p && (p.t || p.d); });
+    $('promos').innerHTML = lista.map(function(p,i){
+      return '<div class="promo pr'+(i%3+1)+'"><span class="tag">'+esc(p.tag||'')+'</span><h3>'+esc(p.t||'')+'</h3><p>'+esc(p.d||'')+'</p>'+(guardadas?'':'<small>Promo de ejemplo</small>')+'</div>';
+    }).join('');
+  }
+  window.addEventListener('storage', function(e){ if (e.key === 'lakrop_promos') pintarPromos(); });
 
-  // Registro (demo: no envía nada)
-  $('f').addEventListener('submit', function(e){
-    e.preventDefault();
-    var nom = $('nom').value.trim(), tel = $('tel').value.replace(/\D/g,'');
-    if (!nom || tel.length !== 10) { $('err').style.display='block'; return; }
-    $('err').style.display='none';
-    $('mName').textContent = nom.split(' ')[0];
-    $('mLvl').textContent = tipo==='pro' ? 'Estilista Pro' : 'Socia Rosé';
-    pintarSellos(1);
-    $('registro').classList.add('hidden');
-    $('giftBanner').classList.add('hidden');
-    $('tarjeta').classList.remove('hidden');
-    $('tarjeta').scrollIntoView({behavior:'smooth', block:'center'});
-    toast('¡Bienvenida, ' + nom.split(' ')[0] + '! 💗 Tus $100 ya están listos');
-  });
-
-  // Invitar amiga
-  $('invita').addEventListener('click', function(){
-    var t = 'Amiga 💗 únete gratis al Club LA\'KROP y las dos ganamos $100 en productos o servicios: https://vallartaweb.vercel.app/toca/lakrop';
-    location.href = 'https://wa.me/?text=' + encodeURIComponent(t);
-  });
-  $('reto').addEventListener('change', function(){ toast(this.checked ? 'Listo, te avisamos de tu retoque ⏰' : 'Aviso de retoque apagado'); });
-
-  // Catálogo (fotos y precios de lakrop.com)
+  // Catálogo (fotos y precios de lakrop.com). casa = producto de cuidado en casa
   var C = 'https://cdn.shopify.com/s/files/1/0673/0380/0928/files/';
   var P = [
-    ['Alaciado Japonés', 960, 'alisados', '1e790c_50c8615ae6a04ec5b848c71b3fe51256_mv2.png?v=1783108835', ''],
-    ['Alaciado NanoJaponés', 1080, 'alisados', '1e790c_c9339dd210614391b2b7afcb0e85a981_mv2.jpg?v=1783108825', ''],
-    ['Kit Nanoplastia Orgánica Premium', 1360, 'alisados', '1e790c_7aa317a1ed144efa805e3a88ea23cf35_mv2.png?v=1783110626', 'Sin formol'],
-    ['Kit Cirugía Capilar', 1600, 'alisados', '1e790c_25b590a28a804af2ae8f21820597d84a_mv2.png?v=1783110637', ''],
-    ['Repolarización Ultra Repair', 1300, 'tratamientos', '1e790c_56078e2d7698494781d2bcf3ca3882d8_mv2.jpg?v=1783110645', ''],
-    ['Serum Capilar Argan Oil', 550, 'tratamientos', '1e790c_d67f73b3daac4425bf75861e470a9043_mv2.jpg?v=1783110891', ''],
+    ['Alaciado Japonés', 960, 'formulas', '1e790c_50c8615ae6a04ec5b848c71b3fe51256_mv2.png?v=1783108835', ''],
+    ['Alaciado NanoJaponés', 1080, 'formulas', '1e790c_c9339dd210614391b2b7afcb0e85a981_mv2.jpg?v=1783108825', ''],
+    ['Kit Nanoplastia Orgánica Premium', 1360, 'formulas', '1e790c_7aa317a1ed144efa805e3a88ea23cf35_mv2.png?v=1783110626', 'Sin formol'],
+    ['Kit Cirugía Capilar', 1600, 'formulas', '1e790c_25b590a28a804af2ae8f21820597d84a_mv2.png?v=1783110637', ''],
+    ['Repolarización Ultra Repair', 1300, 'formulas', '1e790c_56078e2d7698494781d2bcf3ca3882d8_mv2.jpg?v=1783110645', ''],
+    ['Serum Capilar Argan Oil', 550, 'tratamiento', '1e790c_d67f73b3daac4425bf75861e470a9043_mv2.jpg?v=1783110891', ''],
     ['Pro Intensive Mascarilla', 650, 'mascarillas', '1e790c_9ad00e7aba0a4192a240d86adef2ecc5_mv2.jpg?v=1783110653', ''],
     ['Mask Gold', 390, 'mascarillas', '1e790c_6e239bdf14ca469baf0f5d84dd86e98f_mv2.jpg?v=1783108791', ''],
     ['Shampoo Matizador Violeta', 390, 'shampoos', '1e790c_f4fe282a4b6f4ad59f51f40d19517fdf_mv2.jpg?v=1783110744', ''],
@@ -321,29 +394,80 @@
     ['Crema Curly Go!', 350, 'rizos', '1e790c_f9480c5eaa4e4b9f8dd39352f4097c9b_mv2.jpg?v=1783110661', ''],
     ['Linaza Gel', 350, 'rizos', '1e790c_d8fbd9f70d914e0ea00ee37ccb33e5f7_mv2.jpg?v=1783110666', '']
   ];
-  var cats = [['todo','Todo'],['alisados','Alisados'],['tratamientos','Tratamientos'],['mascarillas','Mascarillas'],['shampoos','Shampoos'],['rizos','Rizos']];
+  var CHIPS = {
+    cli: [['todo','Todo'],['shampoos','Shampoos'],['mascarillas','Mascarillas'],['tratamiento','Serum'],['rizos','Rizos']],
+    pro: [['todo','Todo'],['formulas','Fórmulas'],['casa','Cuidado en casa']]
+  };
   var money = function(n){ return '$' + n.toLocaleString('es-MX'); };
-  function pintar(cat){
-    $('grid').innerHTML = P.filter(function(p){ return cat==='todo' || p[2]===cat; }).map(function(p){
+  function pasa(p, cat){
+    if (modo === 'cli' && p[2] === 'formulas') return false;   // a clientas no se muestran fórmulas
+    if (cat === 'todo') return true;
+    if (cat === 'casa') return p[2] !== 'formulas';
+    return p[2] === cat;
+  }
+  function pintarCatalogo(cat){
+    $('grid').innerHTML = P.filter(function(p){ return pasa(p, cat); }).map(function(p){
+      var msg = modo === 'pro'
+        ? 'Hola LA\'KROP ✂️ Soy estilista del Club Pro. Quiero '+p[0]+' a precio Pro. ¿Me ayudan con mi pedido?'
+        : 'Hola LA\'KROP 💗 Soy socia del Club. Me interesa: '+p[0]+' ('+money(p[1])+'). ¿Me lo apartan?';
       return '<div class="prod"><div class="im"><img loading="lazy" src="'+C+p[3]+'&width=400" alt="'+p[0]+'">'+(p[4]?'<span class="bd">'+p[4]+'</span>':'')+'</div>'+
-        '<div class="tx"><b>'+p[0]+'</b><span class="pz">'+money(p[1])+'</span>'+
-        '<a target="_blank" rel="noopener" href="'+wa('Hola LA\'KROP 💗 Soy socia del Club. Me interesa: '+p[0]+' ('+money(p[1])+'). ¿Me lo apartan?')+'">Lo quiero</a></div></div>';
+        '<div class="tx"><b>'+p[0]+'</b><span class="pz">'+(modo==='pro'?'<small style="font-size:12px;color:var(--mute);font-weight:600">Público </small>':'')+money(p[1])+'</span>'+
+        '<a target="_blank" rel="noopener" href="'+wa(msg)+'">'+(modo==='pro'?'Pedir precio Pro':'Lo quiero')+'</a></div></div>';
     }).join('');
   }
-  $('chips').innerHTML = cats.map(function(c,i){ return '<button class="chip'+(i?'':' on')+'" data-c="'+c[0]+'">'+c[1]+'</button>'; }).join('');
+  function pintarChips(){
+    $('chips').innerHTML = CHIPS[modo].map(function(c,i){ return '<button class="chip'+(i?'':' on')+'" data-c="'+c[0]+'">'+c[1]+'</button>'; }).join('');
+  }
   $('chips').addEventListener('click', function(e){
     var b = e.target.closest('.chip'); if(!b) return;
     [].forEach.call(document.querySelectorAll('.chip'), function(x){ x.classList.remove('on'); });
-    b.classList.add('on'); pintar(b.dataset.c);
+    b.classList.add('on'); pintarCatalogo(b.dataset.c);
   });
-  pintar('todo');
 
-  // #socia: muestra directo la tarjeta (para enseñar la demo sin llenar el registro)
-  if (location.hash === '#socia') {
-    $('nom').value = 'Mariana'; $('tel').value = '3221234567';
-    $('f').dispatchEvent(new Event('submit', {cancelable: true}));
-    window.scrollTo(0, 0);
+  // Modo Clienta / Estilista
+  var modo = 'cli';
+  function ponerModo(m){
+    modo = m;
+    document.body.classList.toggle('pro', m === 'pro');
+    [].forEach.call(document.querySelectorAll('#tipo button'), function(x){ x.classList.toggle('on', x.dataset.v === m); });
+    $('btnReg').textContent = m === 'pro' ? 'Unirme como Estilista Pro' : 'Unirme y recibir mis $100';
+    $('invitaTxt').textContent = m === 'pro' ? 'Recomendar a una colega' : 'Invitar a una amiga';
+    pintarPromos(); pintarChips(); pintarCatalogo('todo');
   }
+  [].forEach.call(document.querySelectorAll('#tipo button'), function(b){
+    b.addEventListener('click', function(){ ponerModo(b.dataset.v); });
+  });
+
+  // Registro (demo: no envía nada)
+  function registrar(nom){
+    [].forEach.call(document.querySelectorAll('.nm'), function(e){ e.textContent = nom.split(' ')[0]; });
+    document.body.classList.add('reg');
+  }
+  $('f').addEventListener('submit', function(e){
+    e.preventDefault();
+    var nom = $('nom').value.trim(), tel = $('tel').value.replace(/\D/g,'');
+    if (!nom || tel.length !== 10) { $('err').style.display='block'; return; }
+    $('err').style.display='none';
+    registrar(nom);
+    window.scrollTo({top:0, behavior:'smooth'});
+    toast(modo === 'pro' ? '¡Bienvenida al Club Pro, ' + nom.split(' ')[0] + '! ✂️' : '¡Bienvenida, ' + nom.split(' ')[0] + '! 💗 Tus $100 ya están listos');
+  });
+
+  // Invitar
+  $('invita').addEventListener('click', function(){
+    var t = modo === 'pro'
+      ? 'Colega ✂️ únete gratis al Club Pro de LA\'KROP: precio de mayoreo desde tu primera compra y regalos al subir de nivel: https://vallartaweb.vercel.app/toca/lakrop'
+      : 'Amiga 💗 únete gratis al Club LA\'KROP y las dos ganamos $100 en productos o servicios: https://vallartaweb.vercel.app/toca/lakrop';
+    location.href = 'https://wa.me/?text=' + encodeURIComponent(t);
+  });
+  $('reto').addEventListener('change', function(){ toast(this.checked ? 'Listo, te avisamos de tu retoque ⏰' : 'Aviso de retoque apagado'); });
+  function linkRepetir(){ $('repetir').href = wa('Hola LA\'KROP ✂️ Soy estilista del Club Pro. Quiero repetir mi último pedido. (Resurto ' + $('cada').value.toLowerCase() + ')'); }
+  $('cada').addEventListener('change', function(){ linkRepetir(); toast('Listo, te avisamos ' + this.value.toLowerCase() + ' 📦'); });
+  linkRepetir();
+
+  // Enlaces directos para enseñar la demo: #socia (clienta) y #estilista
+  if (location.hash === '#estilista') { ponerModo('pro'); registrar('Rocío'); }
+  else { ponerModo('cli'); if (location.hash === '#socia') registrar('Mariana'); }
 })();
 </script>
 </body>

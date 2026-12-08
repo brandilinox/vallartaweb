@@ -61,6 +61,22 @@
   .mh button{background:none;border:0;color:#fff;font-size:20px;cursor:pointer}
   .bubble{background:#dcf8c6;margin:16px;padding:12px 14px;border-radius:12px 12px 2px 12px;font-size:15px;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.1)}
   .mf{padding:0 16px 16px;font-size:12.5px;color:#54656f}
+  /* Editor de promos */
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 12px}
+  .tabs button{font:800 14px Assistant;padding:11px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+  .tabs button.on{border-color:var(--rasp);background:var(--blush);color:var(--rasp)}
+  .pe{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;display:grid;gap:8px}
+  .pe .h{display:flex;justify-content:space-between;align-items:center;font:800 12px Assistant;color:var(--mute);text-transform:uppercase;letter-spacing:.8px}
+  .pe .h button{border:0;background:none;color:var(--rasp);font:800 12px Assistant;cursor:pointer}
+  .pe input,.pe textarea{width:100%;font:15px Assistant,sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;outline:none;resize:vertical;color:var(--ink)}
+  .pe input:focus,.pe textarea:focus{border-color:var(--rasp)}
+  .pe .tt{font-weight:800}
+  .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+  .acts button,.acts a{font:800 15px Assistant;padding:13px;border-radius:12px;border:0;cursor:pointer;text-align:center;text-decoration:none}
+  .b1{background:var(--rasp);color:#fff}.b2{background:#fff;color:var(--ink);border:1.5px solid var(--line)!important}
+  .add{width:100%;font:800 14px Assistant;padding:10px;border-radius:12px;border:1.5px dashed var(--line);background:#fff;color:var(--mute);cursor:pointer;margin-bottom:10px}
+  .tst{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;font-weight:700;padding:12px 18px;border-radius:12px;opacity:0;transition:.25s;pointer-events:none;z-index:10}
+  .tst.on{opacity:1}
 </style>
 </head>
 <body>
@@ -76,6 +92,22 @@
     <div class="k"><span>Volvieron este mes</span><b>61%</b><small>antes no se medía</small></div>
     <div class="k"><span>Reseñas Google</span><b>47</b><small>+28 desde que inició</small></div>
     <div class="k"><span>Ventas por amigas</span><b>$18,450</b><small>23 referidas</small></div>
+  </section>
+
+  <section class="card" id="editor">
+    <h2>✨ Tus promos del mes</h2>
+    <p class="p">Cámbialas cuando quieras: lo que escribas aquí es lo que ven tus socias en su celular.</p>
+    <div class="tabs" id="ptabs">
+      <button class="on" data-v="cli">💇‍♀️ Para clientas</button>
+      <button data-v="pro">✂️ Para estilistas</button>
+    </div>
+    <div id="plist"></div>
+    <button class="add" id="padd" type="button">+ Agregar otra promo</button>
+    <div class="acts">
+      <button class="b1" id="psave" type="button">Guardar promos</button>
+      <a class="b2" id="pver" href="/toca/lakrop" target="_blank" rel="noopener">Ver cómo se ven</a>
+    </div>
+    <p class="p" style="margin-top:10px;font-size:12.5px">Demostración: los cambios se guardan solo en este celular. En el sistema real se publican al instante para todas tus socias.</p>
   </section>
 
   <div class="cols">
@@ -127,6 +159,7 @@
   </section>
 </main>
 
+<div class="tst" id="ptst"></div>
 <div class="mb" id="mb">
   <div class="modal">
     <div class="mh"><span id="mTo">WhatsApp</span><button id="mx" aria-label="Cerrar">×</button></div>
@@ -192,6 +225,57 @@
     $('mb').classList.add('on');
   });
   $('mx').addEventListener('click', function(){ $('mb').classList.remove('on'); });
+
+  // Editor de promos (demo: se guardan en este celular; la página del Club las lee de aquí)
+  var BASE = {
+    cli: [
+      {tag:'Diciembre', t:'Kit cuidado en casa', d:'Shampoo Argán sin sulfato + Mask Gold con precio especial de socia.'},
+      {tag:'Martes de rizos', t:'Curly Go! + Linaza Gel', d:'El dúo para rizos definidos, con precio de socia.'},
+      {tag:'Servicio del mes', t:'Tu tratamiento cuenta doble', d:'Agenda tu tratamiento en salón este mes y suma 2 sellos.'}
+    ],
+    pro: [
+      {tag:'Pedido Pro', t:'Serum Argan de regalo', d:'En tu pedido de mayoreo de este mes te regalamos un Serum Capilar Argan Oil.'},
+      {tag:'Curso del mes', t:'Alaciado perfecto', d:'Inscríbete con precio Pro y llévate tu diploma LA\'KROP.'},
+      {tag:'Preventa', t:'Lo nuevo, primero para ti', d:'Aparta los lanzamientos antes de que salgan al público.'}
+    ]
+  };
+  var datos;
+  try { datos = JSON.parse(localStorage.getItem('lakrop_promos') || 'null'); } catch(e) {}
+  if (!datos || !datos.cli || !datos.pro) datos = JSON.parse(JSON.stringify(BASE));
+  var tab = 'cli';
+  var escA = function(s){ return String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); };
+  function leer(){
+    datos[tab] = [].map.call(document.querySelectorAll('#plist .pe'), function(b){
+      return {tag:b.querySelector('.tg').value.trim(), t:b.querySelector('.tt').value.trim(), d:b.querySelector('.dd').value.trim()};
+    });
+  }
+  function pintarEditor(){
+    $('plist').innerHTML = datos[tab].map(function(p,i){
+      return '<div class="pe"><div class="h"><span>Promo '+(i+1)+'</span><button type="button" data-del="'+i+'">Quitar</button></div>'+
+        '<input class="tg" placeholder="Etiqueta (ej. Diciembre)" value="'+escA(p.tag)+'">'+
+        '<input class="tt" placeholder="Título de la promo" value="'+escA(p.t)+'">'+
+        '<textarea class="dd" rows="2" placeholder="Qué incluye">'+escA(p.d)+'</textarea></div>';
+    }).join('');
+    $('pver').href = '/toca/lakrop' + (tab === 'pro' ? '#estilista' : '#socia');
+  }
+  function aviso(t){ var e=$('ptst'); e.textContent=t; e.classList.add('on'); setTimeout(function(){e.classList.remove('on');},2000); }
+  $('ptabs').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    leer(); tab = b.dataset.v;
+    [].forEach.call(document.querySelectorAll('#ptabs button'), function(x){ x.classList.toggle('on', x === b); });
+    pintarEditor();
+  });
+  $('plist').addEventListener('click', function(e){
+    var b = e.target.closest('[data-del]'); if (!b) return;
+    leer(); datos[tab].splice(+b.dataset.del, 1); pintarEditor();
+  });
+  $('padd').addEventListener('click', function(){ leer(); datos[tab].push({tag:'',t:'',d:''}); pintarEditor(); });
+  $('psave').addEventListener('click', function(){
+    leer();
+    try { localStorage.setItem('lakrop_promos', JSON.stringify(datos)); aviso('¡Listo! Tus socias ya ven tus promos nuevas'); }
+    catch(e) { aviso('No se pudo guardar en este navegador'); }
+  });
+  pintarEditor();
   $('mb').addEventListener('click', function(e){ if (e.target === this) this.classList.remove('on'); });
 })();
 </script>
