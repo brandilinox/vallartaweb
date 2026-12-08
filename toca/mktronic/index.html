@@ -42,6 +42,8 @@
   .lp img{display:block;width:210px;height:210px;-webkit-touch-callout:default}
   .how{text-align:center;margin-top:12px;font-size:16px}
   .how b{color:var(--amber)}
+  .planb{display:block;margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(255,33,33,.12);border:1px solid rgba(255,33,33,.4);font-size:14px;color:var(--ink)}
+  .planb b{color:#fff}
   .b-copy{background:#24242e;color:var(--ink);margin-top:14px;font-size:17px;min-height:50px}
   .b-copy.ok{background:var(--ok);color:#04150a}
   .steps{margin-top:12px;color:var(--mute);font-size:14px;display:none}
@@ -170,7 +172,8 @@
   if (/[?&]d=wifi\b/.test(location.search)) document.body.classList.add('conectado');
   // Android: mismo proceso que iPhone desde la página (mantener presionado -> Google Lens -> Conectarse)
   if (/Android/i.test(navigator.userAgent)) {
-    document.getElementById('how').innerHTML = '<b>Mantén presionado el código</b> → toca <b>«Buscar con Google Lens»</b> → toca <b>«Conectarse»</b>. ¡Listo, sin escribir nada!';
+    document.getElementById('how').innerHTML = '<b>Mantén presionado el código</b> → toca <b>«Buscar con Google Lens»</b> → toca <b>«Conectarse»</b>.' +
+      '<span class="planb">¿No te salió? <b>Acerca tu celular a la franja roja</b> del letrero y te conectas solo.</span>';
   }
 
   // Servicios -> WhatsApp con el servicio ya escrito
