@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Club LA'KROP · Tus beneficios</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fbf6f7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#fbf6f7;--card:#fff;--ink:#1d1517;--mute:#7c6f73;--line:#efe3e6;--rasp:#c5184a;--rasp2:#e04a74;--blush:#fde7ee;--gold:#c9a24a;--ok:#1f9d55}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font:16px/1.5 Assistant,system-ui,-apple-system,sans-serif;padding-bottom:40px;
+    background-image:radial-gradient(90% 40% at 50% 0%,#fde7ee,transparent 70%)}
+  .w{max-width:460px;margin:0 auto;padding:0 16px;display:flex;flex-direction:column;gap:16px}
+  .demo{background:#1d1517;color:#fff;font-size:12.5px;text-align:center;padding:7px 12px;letter-spacing:.2px}
+  .demo b{color:#f6b8c9}
+  header{text-align:center;padding-top:18px}
+  header img{width:150px;height:auto;mix-blend-mode:multiply}
+  .serif{font-family:"Cormorant Garamond",Georgia,serif}
+  h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:38px;line-height:1.02;text-align:center;margin-top:6px}
+  h1 em{color:var(--rasp);font-style:italic}
+  .sub{text-align:center;color:var(--mute);font-size:16px;margin-top:-4px}
+  .gift{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#c5184a,#e04a74);color:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 12px 30px -14px rgba(197,24,74,.7)}
+  .gift .n{font-family:"Cormorant Garamond",serif;font-size:44px;font-weight:700;line-height:1}
+  .gift p{font-size:15px;line-height:1.3}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 6px 24px -18px rgba(29,21,23,.35)}
+  h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:27px;line-height:1.05}
+  .p{color:var(--mute);font-size:15px;margin-top:4px}
+  label{display:block;font-size:13px;font-weight:700;color:var(--mute);margin:12px 0 5px;text-transform:uppercase;letter-spacing:.8px}
+  input,select{width:100%;font:17px Assistant,sans-serif;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);outline:none}
+  input:focus,select:focus{border-color:var(--rasp)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .seg button{font:700 15px Assistant,sans-serif;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+  .seg button.on{border-color:var(--rasp);background:var(--blush);color:var(--rasp)}
+  .chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--mute);margin-top:14px;text-transform:none;letter-spacing:0;font-weight:400}
+  .chk input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--rasp)}
+  .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;border:0;border-radius:14px;cursor:pointer;
+    font:800 17px Assistant,sans-serif;letter-spacing:.3px;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:transform .08s}
+  .btn:active{transform:scale(.97)}
+  .btn svg{width:22px;height:22px;flex:none}
+  .b-rasp{background:var(--rasp);color:#fff;margin-top:16px}
+  .b-white{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+  .b-ink{background:var(--ink);color:#fff}
+  .err{color:var(--rasp);font-size:14px;margin-top:8px;display:none}
+  /* Tarjeta de socia */
+  .member{position:relative;border-radius:22px;padding:20px;color:#fff;overflow:hidden;
+    background:radial-gradient(120% 90% at 100% 0%,#e04a74 0%,transparent 55%),linear-gradient(150deg,#2a0f18 0%,#5a0f28 55%,#c5184a 130%);
+    box-shadow:0 18px 40px -18px rgba(90,15,40,.8)}
+  .member:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.12) 45%,transparent 60%);transform:translateX(-100%);animation:brillo 4.5s ease-in-out infinite}
+  @keyframes brillo{0%,60%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+  .m-top{display:flex;justify-content:space-between;align-items:flex-start}
+  .m-club{font:700 12px Assistant;letter-spacing:3px;text-transform:uppercase;color:#f3d48a}
+  .m-name{font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:700;line-height:1.05;margin-top:2px}
+  .m-lvl{display:inline-block;margin-top:6px;font:800 12px Assistant;letter-spacing:1.5px;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:rgba(243,212,138,.18);color:#f3d48a;border:1px solid rgba(243,212,138,.5)}
+  .m-qr{background:#fff;border-radius:12px;padding:5px;width:74px;flex:none}
+  .m-qr img{display:block;width:100%}
+  .sellos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:18px}
+  .sello{min-width:0;aspect-ratio:1;overflow:hidden;line-height:1;border-radius:50%;border:1.5px dashed rgba(255,255,255,.45);display:grid;place-items:center;font-size:18px}
+  .sello.on{border:0;background:#f3d48a;color:#5a0f28;box-shadow:0 0 0 3px rgba(243,212,138,.25)}
+  .sello.gift{border-color:#f3d48a;border-style:solid}
+  .m-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:13px;color:#f8dbe3}
+  .cupon{background:#fff;color:var(--rasp);font-weight:800;border-radius:10px;padding:6px 10px;font-size:14px}
+  .m-num{font:600 12px ui-monospace,monospace;letter-spacing:1px;opacity:.85}
+  .hint{font-size:13px;color:var(--mute);text-align:center;margin-top:8px}
+  /* Cómo ganas */
+  .gana{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .gana div{background:var(--bg);border-radius:14px;padding:12px}
+  .gana b{display:block;font-size:15px}
+  .gana span{font-size:13px;color:var(--mute);line-height:1.3;display:block;margin-top:2px}
+  .gana i{font-style:normal;font-size:22px}
+  /* Promos */
+  .promos{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;padding:2px 2px 6px;margin:12px -2px 0}
+  .promo{flex:0 0 82%;scroll-snap-align:start;border-radius:16px;padding:16px 16px 30px;color:#fff;position:relative;min-height:150px}
+  .promo .tag{font:800 11px Assistant;letter-spacing:1.5px;text-transform:uppercase;opacity:.85}
+  .promo h3{font-family:"Cormorant Garamond",serif;font-size:26px;line-height:1.05;margin-top:4px}
+  .promo p{font-size:14px;margin-top:6px;opacity:.95}
+  .promo small{position:absolute;right:12px;bottom:10px;font-size:11px;opacity:.75}
+  .pr1{background:linear-gradient(140deg,#5a0f28,#c5184a)}
+  .pr2{background:linear-gradient(140deg,#7a5a1d,#c9a24a)}
+  .pr3{background:linear-gradient(140deg,#1d1517,#4a3a40)}
+  /* Catálogo */
+  .chips{display:flex;gap:8px;overflow-x:auto;margin-top:12px;padding-bottom:4px;scrollbar-width:none}.chips::-webkit-scrollbar,.promos::-webkit-scrollbar{display:none}
+  .chip{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:8px 14px;font:700 14px Assistant;color:var(--ink);cursor:pointer}
+  .chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  .prod{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+  .prod .im{aspect-ratio:1;background:#f6eef0;position:relative}
+  .prod img{width:100%;height:100%;object-fit:cover;display:block}
+  .prod .bd{position:absolute;left:8px;top:8px;background:#fff;color:var(--ok);font:800 10.5px Assistant;letter-spacing:.5px;text-transform:uppercase;padding:3px 7px;border-radius:99px}
+  .prod .tx{padding:10px;display:flex;flex-direction:column;gap:4px;flex:1}
+  .prod b{font-size:14px;line-height:1.2}
+  .prod .pz{font-weight:800;color:var(--rasp);font-size:16px;margin-top:auto}
+  .prod a{display:block;text-align:center;background:var(--blush);color:var(--rasp);font:800 13px Assistant;padding:9px;border-radius:10px;text-decoration:none;margin-top:6px}
+  /* Retoque */
+  .reto{display:flex;gap:14px;align-items:center}
+  .reto .ic{width:54px;height:54px;border-radius:16px;background:var(--blush);display:grid;place-items:center;font-size:26px;flex:none}
+  .sw{position:relative;width:52px;height:30px;flex:none;margin-left:auto}
+  .sw input{opacity:0;width:0;height:0}
+  .sw span{position:absolute;inset:0;background:#e6d9dc;border-radius:99px;transition:.2s;cursor:pointer}
+  .sw span:before{content:"";position:absolute;width:24px;height:24px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+  .sw input:checked+span{background:var(--rasp)}
+  .sw input:checked+span:before{transform:translateX(22px)}
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .b-ig{background:linear-gradient(45deg,#f9a03f,#e1306c 45%,#833ab4);color:#fff}
+  .stars{color:#e9a23b;font-size:24px;letter-spacing:3px;text-align:center;margin-top:6px}
+  .foot{text-align:center;color:var(--mute);font-size:13px;line-height:1.7}
+  .foot a{color:var(--rasp)}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:#fff;font-weight:700;padding:12px 18px;border-radius:12px;transition:.25s;pointer-events:none;white-space:nowrap;z-index:9}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .hidden{display:none!important}
+  .pop{animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+  @keyframes pop{0%{transform:scale(.92);opacity:0}100%{transform:scale(1);opacity:1}}
+</style>
+</head>
+<body>
+<div class="demo">✨ <b>Demostración</b> para LA'KROP · no se guarda ningún dato</div>
+<main class="w">
+  <header>
+    <img src="https://lakrop.com/cdn/shop/files/lakrop-logo.png?v=1783460942&width=400" alt="LA'KROP Professional" width="270" height="90">
+    <h1>Bienvenida al <em>Club</em></h1>
+    <p class="sub">Tu cabello, tus beneficios 💗</p>
+  </header>
+
+  <div class="gift" id="giftBanner">
+    <span class="n">$100</span>
+    <p><b>de regalo al unirte</b><br>para tu próxima compra o servicio en sucursal.</p>
+  </div>
+
+  <!-- Registro -->
+  <section class="card" id="registro">
+    <h2>Únete gratis</h2>
+    <p class="p">Toma 20 segundos. Sin apps, sin contraseñas.</p>
+    <form id="f" novalidate>
+      <label for="nom">Tu nombre</label>
+      <input id="nom" autocomplete="given-name" placeholder="Ej. Mariana" required>
+      <label for="tel">WhatsApp</label>
+      <input id="tel" type="tel" inputmode="numeric" placeholder="322 123 4567" required>
+      <label>Tu cumpleaños (te tenemos un regalo 🎁)</label>
+      <div class="row2">
+        <select id="dia" aria-label="Día"><option value="">Día</option></select>
+        <select id="mes" aria-label="Mes"><option value="">Mes</option></select>
+      </div>
+      <label>Soy</label>
+      <div class="seg" id="tipo">
+        <button type="button" class="on" data-v="clienta">💇‍♀️ Clienta</button>
+        <button type="button" data-v="pro">✂️ Estilista</button>
+      </div>
+      <label class="chk"><input type="checkbox" id="ok" checked> Acepto recibir mis beneficios por WhatsApp y el aviso de privacidad de LA'KROP.</label>
+      <p class="err" id="err">Escribe tu nombre y tu WhatsApp (10 dígitos).</p>
+      <button class="btn b-rasp" type="submit">Unirme y recibir mis $100</button>
+    </form>
+  </section>
+
+  <!-- Tarjeta de socia -->
+  <section id="tarjeta" class="hidden">
+    <div class="member pop">
+      <div class="m-top">
+        <div>
+          <div class="m-club">Club LA'KROP</div>
+          <div class="m-name" id="mName">Mariana</div>
+          <span class="m-lvl" id="mLvl">Socia Rosé</span>
+        </div>
+        <div class="m-qr"><img src="/toca/lakrop/qr-socia.svg" alt="Código de socia"></div>
+      </div>
+      <div class="sellos" id="sellos"></div>
+      <div class="m-foot">
+        <span class="cupon">$100 · BIENVENIDA</span>
+        <span class="m-num">LK-0412</span>
+      </div>
+    </div>
+    <p class="hint">Enséñala en caja: se suma tu sello y se aplica tu regalo. ¡Guárdala en tu pantalla de inicio!</p>
+  </section>
+
+  <section class="card">
+    <h2>Así ganas</h2>
+    <div class="gana" id="ganaClienta">
+      <div><i>💗</i><b>Cada visita o compra</b><span>suma 1 sello a tu tarjeta</span></div>
+      <div><i>🎁</i><b>Al 6° sello</b><span>tratamiento de regalo</span></div>
+      <div><i>🎂</i><b>En tu cumpleaños</b><span>un detalle especial para ti</span></div>
+      <div><i>👯‍♀️</i><b>Invita a una amiga</b><span>$100 para ti y $100 para ella</span></div>
+    </div>
+    <div class="gana hidden" id="ganaPro">
+      <div><i>✂️</i><b>Precio de mayoreo</b><span>desde tu primera compra</span></div>
+      <div><i>⭐</i><b>Niveles Pro</b><span>Pro · Gold · Diamond según lo que compras al mes</span></div>
+      <div><i>🎓</i><b>Cursos</b><span>descuento o curso gratis al subir de nivel</span></div>
+      <div><i>📦</i><b>Pedido rápido</b><span>repite tu pedido con un toque</span></div>
+    </div>
+    <button class="btn b-white" id="invita" type="button" style="margin-top:14px">
+      <svg viewBox="0 0 24 24" fill="#25d366"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.2-.7-2.7-1.1-4.4-3.9-4.6-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>
+      Invitar a una amiga
+    </button>
+  </section>
+
+  <section class="card">
+    <h2>Promos del mes</h2>
+    <p class="p">Solo para socias. Desliza →</p>
+    <div class="promos">
+      <div class="promo pr1"><span class="tag">Diciembre</span><h3>Japonés 1 L con mascarilla de regalo</h3><p>Llévate tu kit y te regalamos una mascarilla Pro Intensive.</p><small>Promo de ejemplo</small></div>
+      <div class="promo pr2"><span class="tag">Martes de rizos</span><h3>Curly Go! + Linaza Gel</h3><p>El dúo para rizos definidos, con precio especial de socia.</p><small>Promo de ejemplo</small></div>
+      <div class="promo pr3"><span class="tag">Retoque</span><h3>Tu retoque con sello doble</h3><p>Si te toca retoque este mes, tu visita cuenta como 2 sellos.</p><small>Promo de ejemplo</small></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="reto">
+      <span class="ic">⏰</span>
+      <div><h2 style="font-size:23px">Avísame de mi retoque</h2><p class="p" style="margin:0">Tu alaciado dura de 4 a 6 meses. Te escribimos cuando te toque.</p></div>
+      <label class="sw" style="margin:0"><input type="checkbox" id="reto" checked><span></span></label>
+    </div>
+  </section>
+
+  <section class="card" id="catalogo">
+    <h2>Catálogo</h2>
+    <p class="p">Toca "Lo quiero" y te lo apartamos por WhatsApp.</p>
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="card">
+    <h2>Agenda tu cita</h2>
+    <p class="p">Alaciados, nanoplastia, tratamientos y más en Plaza Caracol.</p>
+    <a class="btn b-ink" href="https://agendapro.com/site/mx/citaslakrop/75551" target="_blank" rel="noopener" style="margin-top:12px">📅 Reservar en línea</a>
+  </section>
+
+  <section class="card">
+    <h2>¿Te encantó tu cabello?</h2>
+    <div class="stars" aria-hidden="true">★★★★★</div>
+    <p class="p" style="text-align:center">Cuéntalo en Google: tu opinión ayuda a que más chicas encuentren su salón de confianza.</p>
+    <a class="btn b-white" href="https://search.google.com/local/writereview?placeid=ChIJafNPcYpFIYQRzddfquo3TSk" target="_blank" rel="noopener" style="margin-top:12px">
+      <svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2A11.9 11.9 0 0 1 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3a12 12 0 0 1-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
+      Calificar en Google
+    </a>
+  </section>
+
+  <section class="card">
+    <h2>Síguenos</h2>
+    <p class="p">Antes y después, tips y lanzamientos.</p>
+    <div class="duo">
+      <a class="btn b-ig" href="https://www.instagram.com/lakrop/" target="_blank" rel="noopener">Instagram</a>
+      <a class="btn b-ink" href="https://www.tiktok.com/@lakropdistri" target="_blank" rel="noopener">TikTok</a>
+    </div>
+  </section>
+
+  <footer class="foot">
+    LA'KROP Professional · Plaza Caracol, Local C5, Puerto Vallarta<br>
+    Demostración preparada por <a href="https://vallartaweb.vercel.app/" target="_blank" rel="noopener">VallartaWeb</a>
+  </footer>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var WA = '523221830946';
+  var wa = function(t){ return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t); };
+  var $ = function(id){ return document.getElementById(id); };
+  function toast(t){ var e=$('toast'); e.textContent=t; e.classList.add('on'); setTimeout(function(){e.classList.remove('on');},2200); }
+
+  // Cumpleaños
+  for (var d=1; d<=31; d++) $('dia').insertAdjacentHTML('beforeend','<option>'+d+'</option>');
+  ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre']
+    .forEach(function(m){ $('mes').insertAdjacentHTML('beforeend','<option>'+m+'</option>'); });
+
+  // Clienta / Estilista
+  var tipo = 'clienta';
+  [].forEach.call(document.querySelectorAll('#tipo button'), function(b){
+    b.addEventListener('click', function(){
+      [].forEach.call(document.querySelectorAll('#tipo button'), function(x){ x.classList.remove('on'); });
+      b.classList.add('on'); tipo = b.dataset.v;
+      $('ganaClienta').classList.toggle('hidden', tipo==='pro');
+      $('ganaPro').classList.toggle('hidden', tipo!=='pro');
+    });
+  });
+
+  // Sellos
+  function pintarSellos(n){
+    var h=''; for (var i=1;i<=6;i++){ h += '<span class="sello'+(i<=n?' on':'')+(i===6?' gift':'')+'">'+(i<=n?'💗':(i===6?'🎁':''))+'</span>'; }
+    $('sellos').innerHTML = h;
+  }
+
+  // Registro (demo: no envía nada)
+  $('f').addEventListener('submit', function(e){
+    e.preventDefault();
+    var nom = $('nom').value.trim(), tel = $('tel').value.replace(/\D/g,'');
+    if (!nom || tel.length !== 10) { $('err').style.display='block'; return; }
+    $('err').style.display='none';
+    $('mName').textContent = nom.split(' ')[0];
+    $('mLvl').textContent = tipo==='pro' ? 'Estilista Pro' : 'Socia Rosé';
+    pintarSellos(1);
+    $('registro').classList.add('hidden');
+    $('giftBanner').classList.add('hidden');
+    $('tarjeta').classList.remove('hidden');
+    $('tarjeta').scrollIntoView({behavior:'smooth', block:'center'});
+    toast('¡Bienvenida, ' + nom.split(' ')[0] + '! 💗 Tus $100 ya están listos');
+  });
+
+  // Invitar amiga
+  $('invita').addEventListener('click', function(){
+    var t = 'Amiga 💗 únete gratis al Club LA\'KROP y las dos ganamos $100 en productos o servicios: https://vallartaweb.vercel.app/toca/lakrop';
+    location.href = 'https://wa.me/?text=' + encodeURIComponent(t);
+  });
+  $('reto').addEventListener('change', function(){ toast(this.checked ? 'Listo, te avisamos de tu retoque ⏰' : 'Aviso de retoque apagado'); });
+
+  // Catálogo (fotos y precios de lakrop.com)
+  var C = 'https://cdn.shopify.com/s/files/1/0673/0380/0928/files/';
+  var P = [
+    ['Alaciado Japonés', 960, 'alisados', '1e790c_50c8615ae6a04ec5b848c71b3fe51256_mv2.png?v=1783108835', ''],
+    ['Alaciado NanoJaponés', 1080, 'alisados', '1e790c_c9339dd210614391b2b7afcb0e85a981_mv2.jpg?v=1783108825', ''],
+    ['Kit Nanoplastia Orgánica Premium', 1360, 'alisados', '1e790c_7aa317a1ed144efa805e3a88ea23cf35_mv2.png?v=1783110626', 'Sin formol'],
+    ['Kit Cirugía Capilar', 1600, 'alisados', '1e790c_25b590a28a804af2ae8f21820597d84a_mv2.png?v=1783110637', ''],
+    ['Repolarización Ultra Repair', 1300, 'tratamientos', '1e790c_56078e2d7698494781d2bcf3ca3882d8_mv2.jpg?v=1783110645', ''],
+    ['Serum Capilar Argan Oil', 550, 'tratamientos', '1e790c_d67f73b3daac4425bf75861e470a9043_mv2.jpg?v=1783110891', ''],
+    ['Pro Intensive Mascarilla', 650, 'mascarillas', '1e790c_9ad00e7aba0a4192a240d86adef2ecc5_mv2.jpg?v=1783110653', ''],
+    ['Mask Gold', 390, 'mascarillas', '1e790c_6e239bdf14ca469baf0f5d84dd86e98f_mv2.jpg?v=1783108791', ''],
+    ['Shampoo Matizador Violeta', 390, 'shampoos', '1e790c_f4fe282a4b6f4ad59f51f40d19517fdf_mv2.jpg?v=1783110744', ''],
+    ['Shampoo Argán Sin Sulfato', 350, 'shampoos', '1e790c_fcfb4f16f56044f6b5b564f5e997b54e_mv2.jpg?v=1783110677', ''],
+    ['Crema Curly Go!', 350, 'rizos', '1e790c_f9480c5eaa4e4b9f8dd39352f4097c9b_mv2.jpg?v=1783110661', ''],
+    ['Linaza Gel', 350, 'rizos', '1e790c_d8fbd9f70d914e0ea00ee37ccb33e5f7_mv2.jpg?v=1783110666', '']
+  ];
+  var cats = [['todo','Todo'],['alisados','Alisados'],['tratamientos','Tratamientos'],['mascarillas','Mascarillas'],['shampoos','Shampoos'],['rizos','Rizos']];
+  var money = function(n){ return '$' + n.toLocaleString('es-MX'); };
+  function pintar(cat){
+    $('grid').innerHTML = P.filter(function(p){ return cat==='todo' || p[2]===cat; }).map(function(p){
+      return '<div class="prod"><div class="im"><img loading="lazy" src="'+C+p[3]+'&width=400" alt="'+p[0]+'">'+(p[4]?'<span class="bd">'+p[4]+'</span>':'')+'</div>'+
+        '<div class="tx"><b>'+p[0]+'</b><span class="pz">'+money(p[1])+'</span>'+
+        '<a target="_blank" rel="noopener" href="'+wa('Hola LA\'KROP 💗 Soy socia del Club. Me interesa: '+p[0]+' ('+money(p[1])+'). ¿Me lo apartan?')+'">Lo quiero</a></div></div>';
+    }).join('');
+  }
+  $('chips').innerHTML = cats.map(function(c,i){ return '<button class="chip'+(i?'':' on')+'" data-c="'+c[0]+'">'+c[1]+'</button>'; }).join('');
+  $('chips').addEventListener('click', function(e){
+    var b = e.target.closest('.chip'); if(!b) return;
+    [].forEach.call(document.querySelectorAll('.chip'), function(x){ x.classList.remove('on'); });
+    b.classList.add('on'); pintar(b.dataset.c);
+  });
+  pintar('todo');
+
+  // #socia: muestra directo la tarjeta (para enseñar la demo sin llenar el registro)
+  if (location.hash === '#socia') {
+    $('nom').value = 'Mariana'; $('tel').value = '3221234567';
+    $('f').dispatchEvent(new Event('submit', {cancelable: true}));
+    window.scrollTo(0, 0);
+  }
+})();
+</script>
+</body>
+</html>

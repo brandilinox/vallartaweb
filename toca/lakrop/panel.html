@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Panel Club LA'KROP · Demostración</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f7f1f3;--card:#fff;--ink:#1d1517;--mute:#7c6f73;--line:#efe3e6;--rasp:#c5184a;--blush:#fde7ee;--gold:#c9a24a;--ok:#1f9d55}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font:15px/1.45 Assistant,system-ui,sans-serif;padding-bottom:40px}
+  .demo{background:#1d1517;color:#fff;font-size:12.5px;text-align:center;padding:7px 12px}
+  .demo b{color:#f6b8c9}
+  .w{max-width:980px;margin:0 auto;padding:16px;display:grid;gap:14px}
+  .top{display:flex;align-items:center;gap:12px}
+  .top img{height:38px;width:auto;mix-blend-mode:multiply}
+  .top h1{font-family:"Cormorant Garamond",serif;font-size:28px;line-height:1}
+  .top p{color:var(--mute);font-size:13px}
+  .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  @media(min-width:760px){.kpis{grid-template-columns:repeat(4,1fr)}.cols{grid-template-columns:1fr 1fr!important}}
+  .k{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+  .k span{font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.8px}
+  .k b{display:block;font-family:"Cormorant Garamond",serif;font-size:36px;line-height:1.05;margin-top:2px}
+  .k small{color:var(--ok);font-weight:700;font-size:12.5px}
+  .k.hl{background:linear-gradient(140deg,#5a0f28,#c5184a);color:#fff;border:0}
+  .k.hl span,.k.hl small{color:#f8dbe3}
+  .cols{display:grid;grid-template-columns:1fr;gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+  .card h2{font-family:"Cormorant Garamond",serif;font-size:24px;line-height:1.1;display:flex;align-items:center;gap:8px}
+  .card h2 .n{font:800 12px Assistant;background:var(--blush);color:var(--rasp);border-radius:99px;padding:3px 9px}
+  .card .p{color:var(--mute);font-size:13.5px;margin:2px 0 10px}
+  .li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+  .av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;flex:none;font-size:14px}
+  .li .t{flex:1;min-width:0}
+  .li .t b{display:block;font-size:15px}
+  .li .t span{font-size:13px;color:var(--mute)}
+  .wa{flex:none;border:0;background:#25d366;color:#fff;font:800 13px Assistant;padding:9px 12px;border-radius:10px;cursor:pointer;display:flex;gap:6px;align-items:center}
+  .wa svg{width:16px;height:16px}
+  .bars{display:flex;align-items:flex-end;gap:8px;height:120px;margin-top:8px}
+  .bars div{flex:1;background:var(--blush);border-radius:8px 8px 0 0;position:relative}
+  .bars div.on{background:var(--rasp)}
+  .bars i{position:absolute;bottom:-20px;left:0;right:0;text-align:center;font-style:normal;font-size:11px;color:var(--mute)}
+  .bars em{position:absolute;top:-18px;left:0;right:0;text-align:center;font-style:normal;font-size:11px;font-weight:800}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{text-align:left;font-size:11.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.6px;padding:6px 4px}
+  td{padding:9px 4px;border-top:1px solid var(--line)}
+  .lv{font:800 11px Assistant;padding:3px 8px;border-radius:99px;white-space:nowrap}
+  .lv.d{background:#1d1517;color:#f3d48a}.lv.g{background:#f7ecd2;color:#7a5a1d}.lv.r{background:var(--blush);color:var(--rasp)}
+  .rv{display:flex;align-items:center;gap:14px}
+  .rv b{font-family:"Cormorant Garamond",serif;font-size:44px;line-height:1}
+  .meter{height:10px;background:var(--blush);border-radius:99px;overflow:hidden;margin-top:8px}
+  .meter div{height:100%;background:linear-gradient(90deg,#c5184a,#e04a74);border-radius:99px}
+  /* Modal */
+  .mb{position:fixed;inset:0;background:rgba(29,21,23,.55);display:none;align-items:flex-end;justify-content:center;z-index:9;padding:12px}
+  .mb.on{display:flex}
+  .modal{background:#ece5dd;border-radius:18px;max-width:420px;width:100%;overflow:hidden}
+  .mh{background:#075e54;color:#fff;padding:12px 16px;font-weight:700;display:flex;justify-content:space-between}
+  .mh button{background:none;border:0;color:#fff;font-size:20px;cursor:pointer}
+  .bubble{background:#dcf8c6;margin:16px;padding:12px 14px;border-radius:12px 12px 2px 12px;font-size:15px;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+  .mf{padding:0 16px 16px;font-size:12.5px;color:#54656f}
+</style>
+</head>
+<body>
+<div class="demo">🔒 <b>Panel de Leidy · demostración</b> · clientas y cifras <b>de ejemplo</b></div>
+<main class="w">
+  <div class="top">
+    <img src="https://lakrop.com/cdn/shop/files/lakrop-logo.png?v=1783460942&width=270" alt="LA'KROP" width="114" height="38">
+    <div><h1>Club LA'KROP</h1><p>Hoy · lunes 7 de diciembre</p></div>
+  </div>
+
+  <section class="kpis">
+    <div class="k hl"><span>Socias</span><b>214</b><small>+38 este mes</small></div>
+    <div class="k"><span>Volvieron este mes</span><b>61%</b><small>antes no se medía</small></div>
+    <div class="k"><span>Reseñas Google</span><b>47</b><small>+28 desde que inició</small></div>
+    <div class="k"><span>Ventas por amigas</span><b>$18,450</b><small>23 referidas</small></div>
+  </section>
+
+  <div class="cols">
+    <section class="card">
+      <h2>⏰ Les toca retoque <span class="n">esta semana</span></h2>
+      <p class="p">Se hicieron alaciado hace 4–5 meses. Un mensaje hoy = una cita esta semana.</p>
+      <div id="retoque"></div>
+    </section>
+
+    <section class="card">
+      <h2>🎂 Cumpleañeras <span class="n">diciembre</span></h2>
+      <p class="p">Su regalo de cumpleaños las trae de vuelta.</p>
+      <div id="cumple"></div>
+    </section>
+
+    <section class="card">
+      <h2>💔 Te extrañamos <span class="n">+90 días</span></h2>
+      <p class="p">Antes eran frecuentes y dejaron de venir. Recupéralas antes de que se vayan a otro salón.</p>
+      <div id="extra"></div>
+    </section>
+
+    <section class="card">
+      <h2>✨ Sellos a punto de completar</h2>
+      <p class="p">Les falta 1 sello para su regalo: una invitación y regresan.</p>
+      <div id="sellos"></div>
+    </section>
+
+    <section class="card">
+      <h2>📈 Socias nuevas por semana</h2>
+      <p class="p">Cada clienta que escanea el código del espejo o de caja queda registrada.</p>
+      <div class="bars" id="bars"></div>
+      <div style="height:22px"></div>
+    </section>
+
+    <section class="card">
+      <h2>⭐ Reseñas en Google</h2>
+      <div class="rv"><b>4.7</b><div style="flex:1"><div style="color:#e9a23b;letter-spacing:2px">★★★★★</div><span style="font-size:13px;color:var(--mute)">47 opiniones · meta del trimestre: 80</span><div class="meter"><div style="width:59%"></div></div></div></div>
+      <p class="p" style="margin-top:10px">Se pide la reseña a toda clienta feliz, sin condicionarla a ningún regalo (regla de Google).</p>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>👑 Top socias y estilistas</h2>
+    <p class="p">Quién compra más. Las estilistas suben de nivel solas según su compra del mes.</p>
+    <table>
+      <thead><tr><th>Nombre</th><th>Nivel</th><th>Visitas</th><th>Compra total</th></tr></thead>
+      <tbody id="top"></tbody>
+    </table>
+  </section>
+</main>
+
+<div class="mb" id="mb">
+  <div class="modal">
+    <div class="mh"><span id="mTo">WhatsApp</span><button id="mx" aria-label="Cerrar">×</button></div>
+    <div class="bubble" id="mTxt"></div>
+    <p class="mf">Demostración: en el sistema real, este botón abre WhatsApp con el mensaje ya escrito. Leidy solo toca "Enviar".</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var colors = ['#c5184a','#7a5a1d','#5a0f28','#e04a74','#4a3a40','#a3133e'];
+  var ini = function(n){ return n.split(' ').map(function(x){return x[0];}).join('').slice(0,2); };
+  var waIco = '<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>';
+  function lista(id, rows, msg){
+    $(id).innerHTML = rows.map(function(r,i){
+      return '<div class="li"><span class="av" style="background:'+colors[i%colors.length]+'">'+ini(r[0])+'</span>'+
+        '<div class="t"><b>'+r[0]+'</b><span>'+r[1]+'</span></div>'+
+        '<button class="wa" data-n="'+r[0]+'" data-m="'+encodeURIComponent(msg(r))+'">'+waIco+'Escribir</button></div>';
+    }).join('');
+  }
+  var nom = function(r){ return r[0].split(' ')[0]; };
+
+  lista('retoque', [
+    ['Daniela Ruiz','Alaciado Japonés · 4 meses y 2 semanas'],
+    ['Fernanda Ochoa','NanoJaponés · 5 meses'],
+    ['Paola Medina','Nanoplastia Orgánica · 4 meses']
+  ], function(r){ return 'Hola '+nom(r)+' 💗 Soy Leidy de LA\'KROP. Ya van '+r[1].split('· ')[1]+' de tu alaciado, es buen momento para tu retoque y que tu cabello siga perfecto. Esta semana tu retoque cuenta como 2 sellos en tu tarjeta del Club. ¿Te aparto un lugar?'; });
+
+  lista('cumple', [
+    ['Alejandra Torres','Cumple el 12 de diciembre'],
+    ['Karla Jiménez','Cumple el 19 de diciembre'],
+    ['Sofía Navarro','Cumple el 28 de diciembre']
+  ], function(r){ return '¡Feliz cumpleaños '+nom(r)+'! 🎂💗 En LA\'KROP te tenemos un regalo: ven por él cuando quieras este mes, solo enseña tu tarjeta del Club.'; });
+
+  lista('extra', [
+    ['Mónica Herrera','Última visita: hace 4 meses · venía cada mes'],
+    ['Lucía Ramos','Última visita: hace 3 meses · 9 visitas'],
+    ['Andrea Castillo','Última compra: hace 5 meses · estilista']
+  ], function(r){ return 'Hola '+nom(r)+' 💗 ¡Te extrañamos en LA\'KROP! Te guardamos un detalle para tu próxima visita. ¿Cuándo te vemos?'; });
+
+  lista('sellos', [
+    ['Gabriela Peña','5 de 6 sellos'],
+    ['Valeria Soto','5 de 6 sellos']
+  ], function(r){ return 'Hola '+nom(r)+' 💗 ¡Te falta solo 1 sello para tu tratamiento de regalo en LA\'KROP! En tu próxima visita lo completas.'; });
+
+  var sem = [6,9,7,12,15,18,22,26], lab = ['S1','S2','S3','S4','S5','S6','S7','S8'], mx = Math.max.apply(null, sem);
+  $('bars').innerHTML = sem.map(function(v,i){ return '<div class="'+(i===sem.length-1?'on':'')+'" style="height:'+(v/mx*100)+'%"><em>'+v+'</em><i>'+lab[i]+'</i></div>'; }).join('');
+
+  var top = [
+    ['Salón Bella Vista (estilista)','d','Diamond',14,'$42,300'],
+    ['Rocío Estrada (estilista)','g','Gold',9,'$21,800'],
+    ['Daniela Ruiz','r','Socia Rosé',11,'$9,640'],
+    ['Alejandra Torres','r','Socia Rosé',8,'$7,120'],
+    ['Marisol Vega (estilista)','r','Pro',5,'$6,450']
+  ];
+  $('top').innerHTML = top.map(function(r){ return '<tr><td>'+r[0]+'</td><td><span class="lv '+r[1]+'">'+r[2]+'</span></td><td>'+r[3]+'</td><td><b>'+r[4]+'</b></td></tr>'; }).join('');
+
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('.wa'); if (!b) return;
+    $('mTo').textContent = 'Para: ' + b.dataset.n;
+    $('mTxt').textContent = decodeURIComponent(b.dataset.m);
+    $('mb').classList.add('on');
+  });
+  $('mx').addEventListener('click', function(){ $('mb').classList.remove('on'); });
+  $('mb').addEventListener('click', function(e){ if (e.target === this) this.classList.remove('on'); });
+})();
+</script>
+</body>
+</html>
